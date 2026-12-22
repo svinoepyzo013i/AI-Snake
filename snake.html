@@ -12,165 +12,91 @@
     background: #1a1a2e;
     color: #eaeaea;
     min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px; overflow: hidden;
   }
-
-  #bg-canvas {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    display: block;
-  }
-
+  #bg-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; display: block; }
   .screen {
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    width: 100%;
-    max-width: 520px;
-    position: relative;
-    z-index: 1;
-    max-height: 95vh;
-    overflow-y: auto;
-    padding: 4px;
+    display: none; flex-direction: column; align-items: center; gap: 16px;
+    width: 100%; max-width: 520px; position: relative; z-index: 1;
+    max-height: 95vh; overflow-y: auto; padding: 4px;
   }
   .screen.active { display: flex; }
-
   h1 {
-    font-size: 2.2rem;
-    text-align: center;
+    font-size: 2.2rem; text-align: center;
     background: linear-gradient(135deg, #4ade80, #22d3ee);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    filter: drop-shadow(0 0 20px rgba(74,222,128,0.3));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; filter: drop-shadow(0 0 20px rgba(74,222,128,0.3));
   }
-
   .menu-btn {
-    width: 100%;
-    padding: 16px;
-    font-size: 1.2rem;
-    font-weight: 600;
-    border: none;
-    border-radius: 12px;
-    cursor: pointer;
-    color: #fff;
+    width: 100%; padding: 16px; font-size: 1.2rem; font-weight: 600;
+    border: none; border-radius: 12px; cursor: pointer; color: #fff;
     background: linear-gradient(135deg, #3b82f6, #6366f1);
     transition: transform 0.1s, box-shadow 0.2s;
     box-shadow: 0 4px 12px rgba(59,130,246,0.3);
   }
   .menu-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(59,130,246,0.45); }
   .menu-btn:active { transform: translateY(0); }
-
   .top-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    background: rgba(22, 33, 62, 0.7);
-    backdrop-filter: blur(10px);
-    border-radius: 12px;
-    padding: 12px 18px;
-    border: 1px solid rgba(255,255,255,0.08);
+    display: flex; justify-content: space-between; align-items: center;
+    width: 100%; background: rgba(22, 33, 62, 0.7);
+    backdrop-filter: blur(10px); border-radius: 12px;
+    padding: 12px 18px; border: 1px solid rgba(255,255,255,0.08);
   }
-  .coins {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: #fbbf24;
-  }
+  .coins { display: flex; align-items: center; gap: 8px; font-size: 1.15rem; font-weight: 700; color: #fbbf24; }
   .coin-icon {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
+    width: 22px; height: 22px; border-radius: 50%;
     background: radial-gradient(circle at 30% 30%, #fde68a, #f59e0b);
     box-shadow: inset 0 0 4px rgba(0,0,0,0.3), 0 0 8px rgba(251,191,36,0.5);
   }
   .back-btn {
-    padding: 8px 16px;
-    font-size: 0.9rem;
-    border: 2px solid #444;
-    background: none;
-    color: #ccc;
-    border-radius: 10px;
-    cursor: pointer;
+    padding: 8px 16px; font-size: 0.9rem; border: 2px solid #444;
+    background: none; color: #ccc; border-radius: 10px; cursor: pointer;
     transition: background 0.2s;
   }
   .back-btn:hover { background: #222; }
-
   .settings-group {
-    width: 100%;
-    background: rgba(22, 33, 62, 0.85);
-    backdrop-filter: blur(10px);
-    border-radius: 14px;
-    padding: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+    width: 100%; background: rgba(22, 33, 62, 0.85);
+    backdrop-filter: blur(10px); border-radius: 14px;
+    padding: 18px; display: flex; flex-direction: column; gap: 14px;
     border: 1px solid rgba(255,255,255,0.08);
   }
   .settings-group label {
-    font-weight: 600;
-    font-size: 1rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    font-weight: 600; font-size: 1rem;
+    display: flex; justify-content: space-between; align-items: center;
   }
   .settings-group input[type="color"] {
-    width: 60px;
-    height: 40px;
-    border: 2px solid #444;
-    border-radius: 8px;
-    background: none;
-    cursor: pointer;
-    padding: 2px;
+    width: 60px; height: 40px; border: 2px solid #444;
+    border-radius: 8px; background: none; cursor: pointer; padding: 2px;
   }
   .settings-group input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
   .settings-group input[type="color"]::-webkit-color-swatch { border: none; border-radius: 6px; }
-
-  .settings-group input[type="checkbox"] {
-    width: 22px;
-    height: 22px;
-    cursor: pointer;
-    accent-color: #4ade80;
-  }
-
+  .settings-group input[type="checkbox"] { width: 22px; height: 22px; cursor: pointer; accent-color: #4ade80; }
   .preview-box {
-    width: 100%;
-    height: 70px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    border: 2px dashed #555;
-    transition: background 0.2s;
+    width: 100%; height: 70px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    gap: 6px; border: 2px dashed #555; transition: background 0.2s;
   }
-  .preview-snake {
-    width: 22px;
-    height: 22px;
-    border-radius: 5px;
-    transition: background 0.2s;
+  .preview-snake { width: 22px; height: 22px; border-radius: 5px; transition: background 0.2s; }
+  .tabs {
+    display: flex; gap: 8px; width: 100%;
+    background: rgba(22,33,62,0.85); padding: 6px; border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.08);
   }
-
+  .tab-btn {
+    flex: 1; padding: 10px; font-size: 0.95rem; font-weight: 600;
+    border: none; border-radius: 8px; cursor: pointer;
+    background: none; color: #aaa; transition: background 0.15s, color 0.15s;
+  }
+  .tab-btn.active { background: linear-gradient(135deg, #3b82f6, #6366f1); color: #fff; }
+  .cosmetics-panel { display: none; flex-direction: column; gap: 12px; width: 100%; }
+  .cosmetics-panel.active { display: flex; }
   .cosmetics-grid { display: flex; flex-direction: column; gap: 12px; width: 100%; }
   .cosmetic-card {
-    background: rgba(22, 33, 62, 0.85);
-    backdrop-filter: blur(10px);
-    border-radius: 14px;
-    padding: 18px;
+    background: rgba(22, 33, 62, 0.85); backdrop-filter: blur(10px);
+    border-radius: 14px; padding: 18px;
     border: 2px solid rgba(255,255,255,0.08);
-    display: flex;
-    align-items: center;
-    gap: 16px;
+    display: flex; align-items: center; gap: 16px;
     transition: border-color 0.2s, transform 0.1s;
   }
   .cosmetic-card.owned { border-color: rgba(74,222,128,0.4); }
@@ -182,150 +108,277 @@
     display: flex; align-items: center; justify-content: center;
     font-size: 2rem; flex-shrink: 0;
   }
+  .skin-preview {
+    width: 60px; height: 60px; border-radius: 12px;
+    background: rgba(255,255,255,0.05);
+    display: flex; align-items: center; justify-content: center;
+    gap: 3px; flex-shrink: 0; overflow: hidden; padding: 4px;
+  }
+  .skin-preview .seg { width: 11px; height: 22px; border-radius: 3px; }
   .cosmetic-info { flex: 1; display: flex; flex-direction: column; gap: 4px; }
   .cosmetic-name { font-weight: 700; font-size: 1.05rem; }
   .cosmetic-status { font-size: 0.85rem; color: #999; }
   .cosmetic-card.equipped .cosmetic-status { color: #4ade80; font-weight: 600; }
-
   .cosmetic-btn {
-    padding: 10px 16px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    color: #fff;
+    padding: 10px 16px; font-size: 0.9rem; font-weight: 600;
+    border: none; border-radius: 10px; cursor: pointer; color: #fff;
     background: linear-gradient(135deg, #3b82f6, #6366f1);
-    transition: transform 0.1s, filter 0.2s;
-    white-space: nowrap;
+    transition: transform 0.1s, filter 0.2s; white-space: nowrap;
   }
   .cosmetic-btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
   .cosmetic-btn.buy { background: linear-gradient(135deg, #f59e0b, #d97706); }
   .cosmetic-btn.equip { background: linear-gradient(135deg, #4ade80, #16a34a); }
   .cosmetic-btn.equipped { background: #333; color: #888; cursor: default; }
   .cosmetic-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; filter: none; }
-
   .mode-grid { display: flex; flex-direction: column; gap: 12px; width: 100%; }
   .mode-btn {
-    padding: 20px;
-    font-size: 1.15rem;
-    font-weight: 600;
-    border: none;
-    border-radius: 14px;
-    cursor: pointer;
-    color: #fff;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    align-items: flex-start;
-    transition: transform 0.1s, filter 0.2s;
-    text-align: left;
+    padding: 18px; font-size: 1.1rem; font-weight: 600;
+    border: none; border-radius: 14px; cursor: pointer; color: #fff;
+    display: flex; flex-direction: column; gap: 4px; align-items: flex-start;
+    transition: transform 0.1s, filter 0.2s; text-align: left;
   }
   .mode-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
   .mode-btn:active { transform: translateY(0); }
-  .mode-btn .mode-desc { font-weight: 400; font-size: 0.85rem; opacity: 0.8; }
+  .mode-btn .mode-desc { font-weight: 400; font-size: 0.82rem; opacity: 0.8; }
   .mode-classic { background: linear-gradient(135deg, #3b82f6, #6366f1); }
   .mode-bots { background: linear-gradient(135deg, #ec4899, #a855f7); }
-
+  .mode-serpentarium { background: linear-gradient(135deg, #10b981, #0ea5e9); }
+  .mode-duel { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+  .mode-speed { background: linear-gradient(135deg, #14b8a6, #06b6d4); }
   .difficulty-grid { display: flex; flex-direction: column; gap: 12px; width: 100%; }
   .diff-btn {
-    padding: 18px;
-    font-size: 1.1rem;
-    font-weight: 600;
-    border: none;
-    border-radius: 12px;
-    cursor: pointer;
-    color: #111;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    padding: 18px; font-size: 1.1rem; font-weight: 600;
+    border: none; border-radius: 12px; cursor: pointer; color: #111;
+    display: flex; justify-content: space-between; align-items: center;
     transition: transform 0.1s, filter 0.2s;
   }
   .diff-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
   .diff-btn:active { transform: translateY(0); }
   .diff-btn .size { font-weight: 400; opacity: 0.7; font-size: 0.9rem; }
-
   #game-screen { max-width: none; }
   .hud {
-    display: flex;
-    gap: 20px;
-    font-size: 1.05rem;
-    font-weight: 600;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: flex; gap: 20px; font-size: 1.05rem; font-weight: 600;
+    flex-wrap: wrap; justify-content: center; align-items: center;
   }
   .hud .value { color: #4ade80; }
   .hud .coin-value { color: #fbbf24; }
-
+  .hud .timer { color: #fbbf24; font-variant-numeric: tabular-nums; }
+  .boost-wrap {
+    display: flex; align-items: center; gap: 6px;
+    background: rgba(22,33,62,0.7); padding: 4px 10px; border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .boost-bar-bg {
+    width: 70px; height: 8px; background: rgba(255,255,255,0.12);
+    border-radius: 4px; overflow: hidden;
+  }
+  .boost-bar {
+    height: 100%; width: 100%;
+    background: linear-gradient(90deg, #22d3ee, #4ade80);
+    transition: width 0.1s linear;
+  }
+  .boost-bar.active { background: linear-gradient(90deg, #fbbf24, #ef4444); }
+  .boost-label { font-size: 0.85rem; color: #aaa; min-width: 34px; text-align: right; }
   .canvas-wrap {
-    position: relative;
-    border-radius: 12px;
-    overflow: hidden;
+    position: relative; border-radius: 12px; overflow: hidden;
     box-shadow: 0 8px 30px rgba(0,0,0,0.5);
   }
-  canvas#game { display: block; }
-
+  canvas#game { display: block; cursor: crosshair; }
   .overlay {
-    position: absolute;
-    inset: 0;
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    background: rgba(10, 10, 20, 0.85);
-    text-align: center;
-    padding: 20px;
+    position: absolute; inset: 0; display: none;
+    flex-direction: column; align-items: center; justify-content: center;
+    gap: 16px; background: rgba(10, 10, 20, 0.85);
+    text-align: center; padding: 20px;
   }
   .overlay.show { display: flex; }
   .overlay h2 { font-size: 1.6rem; }
   .overlay p { color: #aaa; }
   .overlay button {
-    padding: 12px 24px;
-    font-size: 1rem;
-    font-weight: 600;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
+    padding: 12px 24px; font-size: 1rem; font-weight: 600;
+    border: none; border-radius: 10px; cursor: pointer;
     background: linear-gradient(135deg, #22c55e, #16a34a);
-    color: #fff;
-    margin: 4px;
+    color: #fff; margin: 4px;
   }
   .overlay button.secondary { background: none; border: 2px solid #555; color: #ccc; }
-
   .hint { font-size: 0.9rem; color: #888; text-align: center; }
-
   .toast {
-    position: fixed;
-    top: 24px;
-    left: 50%;
+    position: fixed; top: 24px; left: 50%;
     transform: translateX(-50%) translateY(-80px);
-    background: rgba(22, 33, 62, 0.95);
-    backdrop-filter: blur(10px);
-    color: #fff;
-    padding: 14px 24px;
-    border-radius: 12px;
-    font-weight: 600;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+    background: rgba(22, 33, 62, 0.95); backdrop-filter: blur(10px);
+    color: #fff; padding: 14px 24px; border-radius: 12px;
+    font-weight: 600; box-shadow: 0 8px 30px rgba(0,0,0,0.5);
     border: 1px solid rgba(255,255,255,0.1);
     transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    z-index: 100;
-    pointer-events: none;
+    z-index: 100; pointer-events: none;
   }
   .toast.show { transform: translateX(-50%) translateY(0); }
+  .boost-btn {
+    position: absolute; right: 12px; bottom: 12px;
+    width: 64px; height: 64px; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.25);
+    background: radial-gradient(circle at 30% 30%, #22d3ee, #0891b2);
+    color: #fff; font-size: 1.6rem; cursor: pointer;
+    display: none; align-items: center; justify-content: center;
+    box-shadow: 0 4px 16px rgba(34,211,238,0.4);
+    transition: transform 0.1s, filter 0.2s;
+    user-select: none; -webkit-user-select: none; touch-action: manipulation;
+    z-index: 5;
+  }
+  .boost-btn:active { transform: scale(0.94); }
+  .boost-btn.on-cooldown { background: radial-gradient(circle at 30% 30%, #444, #222); box-shadow: none; color: #888; }
+  .boost-btn.active {
+    background: radial-gradient(circle at 30% 30%, #fbbf24, #ef4444);
+    box-shadow: 0 0 24px rgba(251,191,36,0.8);
+    animation: pulse-boost 0.6s infinite alternate;
+  }
+  @keyframes pulse-boost { from { transform: scale(1); } to { transform: scale(1.06); } }
+
+  /* ===== Песочница: палитра снизу ===== */
+  .sandbox-palette {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    background: rgba(10, 15, 30, 0.98); backdrop-filter: blur(12px);
+    border-top: 2px solid rgba(74,222,128,0.5);
+    padding: 0;
+    display: flex; flex-direction: column;
+    z-index: 10; transition: transform 0.28s ease;
+    border-radius: 0 0 12px 12px;
+    max-height: 60vh;
+    overflow: hidden;
+  }
+  .sandbox-palette.collapsed { transform: translateY(calc(100% - 34px)); }
+  .palette-handle {
+    display: flex; align-items: center; justify-content: space-between;
+    cursor: pointer; user-select: none; padding: 8px 14px;
+    background: rgba(74,222,128,0.08);
+    border-bottom: 1px solid rgba(74,222,128,0.15);
+  }
+  .palette-handle .title { font-size: 0.85rem; color: #4ade80; font-weight: 700; letter-spacing: 0.5px; }
+  .palette-handle .arrow { font-size: 0.9rem; color: #4ade80; transition: transform 0.25s; }
+  .sandbox-palette.collapsed .palette-handle .arrow { transform: rotate(180deg); }
+  .palette-body {
+    display: flex; flex-direction: column; gap: 10px;
+    padding: 10px 12px 12px;
+    overflow-y: auto;
+    max-height: calc(60vh - 34px);
+  }
+  .palette-tabs { display: flex; gap: 6px; }
+  .palette-tab {
+    flex: 1; padding: 8px 6px; font-size: 0.82rem; font-weight: 600;
+    border: 2px solid rgba(255,255,255,0.1); border-radius: 8px;
+    background: rgba(255,255,255,0.03); color: #aaa; cursor: pointer;
+    transition: all 0.15s; white-space: nowrap;
+  }
+  .palette-tab:hover { background: rgba(255,255,255,0.08); color: #fff; }
+  .palette-tab.active {
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    border-color: #6366f1; color: #fff;
+  }
+  .palette-section { display: none; flex-direction: column; gap: 10px; }
+  .palette-section.active { display: flex; }
+  .palette-items { display: flex; gap: 8px; flex-wrap: wrap; }
+  .palette-btn {
+    flex: 1; min-width: 80px; padding: 10px 8px; font-size: 0.9rem; font-weight: 700;
+    border: 2px solid rgba(255,255,255,0.15); border-radius: 10px;
+    background: rgba(255,255,255,0.05); color: #fff; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    transition: all 0.15s;
+  }
+  .palette-btn .icon { font-size: 1.3rem; }
+  .palette-btn .label { font-size: 0.75rem; opacity: 0.85; font-weight: 600; }
+  .palette-btn:hover { background: rgba(255,255,255,0.1); transform: translateY(-1px); }
+  .palette-btn.selected {
+    background: linear-gradient(135deg, #4ade80, #16a34a);
+    border-color: #4ade80; box-shadow: 0 0 16px rgba(74,222,128,0.5);
+  }
+  .palette-btn.danger.selected {
+    background: linear-gradient(135deg, #ef4444, #b91c1c);
+    border-color: #ef4444; box-shadow: 0 0 16px rgba(239,68,68,0.5);
+  }
+  .palette-stats {
+    font-size: 0.75rem; color: #888; text-align: center;
+    display: flex; justify-content: center; gap: 14px; padding-top: 4px;
+    border-top: 1px dashed rgba(255,255,255,0.1);
+  }
+  .palette-stats span { color: #4ade80; font-weight: 700; }
+  .auto-row {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.82rem; color: #ccc;
+  }
+  .auto-row label { flex: 1; font-weight: 600; }
+  .auto-row input[type="range"] { flex: 1.3; accent-color: #4ade80; cursor: pointer; }
+  .auto-row .val {
+    min-width: 48px; text-align: right; color: #4ade80; font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .auto-toggle {
+    padding: 8px 14px; font-size: 0.85rem; font-weight: 700;
+    border: 2px solid rgba(239,68,68,0.4); border-radius: 8px;
+    background: rgba(239,68,68,0.1); color: #f87171; cursor: pointer;
+    transition: all 0.15s;
+  }
+  .auto-toggle.on {
+    border-color: rgba(74,222,128,0.5);
+    background: rgba(74,222,128,0.15); color: #4ade80;
+  }
+  .auto-toggle:hover { filter: brightness(1.2); }
+  .auto-desc { font-size: 0.72rem; color: #666; line-height: 1.4; }
+  .spawn-options {
+    display: none; flex-direction: column; gap: 8px;
+    background: rgba(0,0,0,0.3); padding: 10px; border-radius: 10px;
+    border: 1px solid rgba(74,222,128,0.3);
+  }
+  .spawn-options.show { display: flex; }
+  .spawn-options-title {
+    font-size: 0.8rem; font-weight: 700; color: #4ade80; letter-spacing: 0.5px;
+  }
+  .spawn-mode-row { display: flex; gap: 8px; }
+  .spawn-mode-btn {
+    flex: 1; padding: 9px; font-size: 0.85rem; font-weight: 700;
+    border: 2px solid rgba(255,255,255,0.15); border-radius: 8px;
+    background: rgba(255,255,255,0.05); color: #fff; cursor: pointer;
+    transition: all 0.15s; white-space: nowrap;
+  }
+  .spawn-mode-btn:hover { background: rgba(255,255,255,0.1); }
+  .spawn-mode-btn.active {
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    border-color: #6366f1; box-shadow: 0 0 12px rgba(99,102,241,0.5);
+  }
+  .custom-spawn-panel {
+    display: none; flex-direction: column; gap: 8px;
+    padding-top: 8px; border-top: 1px dashed rgba(255,255,255,0.15);
+  }
+  .custom-spawn-panel.show { display: flex; }
+  .custom-row {
+    display: flex; gap: 8px; align-items: center;
+    font-size: 0.82rem; color: #ccc; flex-wrap: wrap;
+  }
+  .custom-row label { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+  .custom-row input[type="color"] {
+    width: 44px; height: 30px; border: 2px solid #444; border-radius: 6px;
+    background: none; cursor: pointer; padding: 1px;
+  }
+  .custom-row input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+  .custom-row input[type="color"]::-webkit-color-swatch { border: none; border-radius: 4px; }
+  .custom-row input[type="number"] {
+    width: 56px; padding: 5px 7px; font-size: 0.85rem; font-weight: 600;
+    background: rgba(0,0,0,0.3); border: 2px solid #444; border-radius: 6px;
+    color: #fff;
+  }
+  .custom-preview {
+    display: flex; align-items: center; gap: 3px; padding: 4px 8px;
+    background: rgba(0,0,0,0.25); border-radius: 6px; min-height: 30px;
+  }
+  .custom-preview .seg { width: 9px; height: 16px; border-radius: 2px; }
 </style>
 </head>
 <body>
 
 <canvas id="bg-canvas"></canvas>
 
-<!-- ============ МЕНЮ ============ -->
+<!-- МЕНЮ -->
 <div class="screen active" id="menu-screen">
   <div class="top-bar">
-    <div class="coins">
-      <div class="coin-icon"></div>
-      <span id="menu-coins">0</span>
-    </div>
+    <div class="coins"><div class="coin-icon"></div><span id="menu-coins">0</span></div>
   </div>
   <h1>🐍 Змейка</h1>
   <button class="menu-btn" id="btn-play">Играть</button>
@@ -333,13 +386,10 @@
   <button class="menu-btn" id="btn-settings">Настройки</button>
 </div>
 
-<!-- ============ НАСТРОЙКИ ============ -->
+<!-- НАСТРОЙКИ -->
 <div class="screen" id="settings-screen">
   <div class="top-bar">
-    <div class="coins">
-      <div class="coin-icon"></div>
-      <span class="coins-display">0</span>
-    </div>
+    <div class="coins"><div class="coin-icon"></div><span class="coins-display">0</span></div>
     <button class="back-btn" id="btn-settings-back">← Назад</button>
   </div>
   <h1>⚙️ Настройки</h1>
@@ -355,51 +405,120 @@
   </div>
 </div>
 
-<!-- ============ КОСМЕТИКА ============ -->
+<!-- КОСМЕТИКА -->
 <div class="screen" id="cosmetics-screen">
   <div class="top-bar">
-    <div class="coins">
-      <div class="coin-icon"></div>
-      <span class="coins-display">0</span>
-    </div>
+    <div class="coins"><div class="coin-icon"></div><span class="coins-display">0</span></div>
     <button class="back-btn" id="btn-cosmetics-back">← Назад</button>
   </div>
   <h1>👑 Косметика</h1>
-  <div class="cosmetics-grid">
-    <div class="cosmetic-card" data-item="none">
-      <div class="cosmetic-icon">🚫</div>
-      <div class="cosmetic-info">
-        <div class="cosmetic-name">Без аксессуара</div>
-        <div class="cosmetic-status">Стандартный вид</div>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="accessories">Аксессуары</button>
+    <button class="tab-btn" data-tab="skins">Скины</button>
+  </div>
+  <div class="cosmetics-panel active" id="panel-accessories">
+    <div class="cosmetics-grid" id="accessories-grid">
+      <div class="cosmetic-card" data-item="none">
+        <div class="cosmetic-icon">🚫</div>
+        <div class="cosmetic-info">
+          <div class="cosmetic-name">Без аксессуара</div>
+          <div class="cosmetic-status">Стандартный вид</div>
+        </div>
+        <button class="cosmetic-btn equip" data-action="equip" data-item="none">Надеть</button>
       </div>
-      <button class="cosmetic-btn equip" data-action="equip" data-item="none">Надеть</button>
+      <div class="cosmetic-card" data-item="crown">
+        <div class="cosmetic-icon">👑</div>
+        <div class="cosmetic-info">
+          <div class="cosmetic-name">Корона</div>
+          <div class="cosmetic-status">Цена: 50 монет</div>
+        </div>
+        <button class="cosmetic-btn buy" data-action="buy" data-item="crown">Купить</button>
+      </div>
+      <div class="cosmetic-card" data-item="pirate">
+        <div class="cosmetic-icon">🏴‍☠️</div>
+        <div class="cosmetic-info">
+          <div class="cosmetic-name">Пиратская шляпа</div>
+          <div class="cosmetic-status">Цена: 75 монет</div>
+        </div>
+        <button class="cosmetic-btn buy" data-action="buy" data-item="pirate">Купить</button>
+      </div>
     </div>
-    <div class="cosmetic-card" data-item="crown">
-      <div class="cosmetic-icon">👑</div>
-      <div class="cosmetic-info">
-        <div class="cosmetic-name">Корона</div>
-        <div class="cosmetic-status">Цена: 50 монет</div>
+  </div>
+  <div class="cosmetics-panel" id="panel-skins">
+    <div class="cosmetics-grid" id="skins-grid">
+      <div class="cosmetic-card" data-skin="default">
+        <div class="skin-preview">
+          <div class="seg" style="background:#4ade80"></div>
+          <div class="seg" style="background:#4ade80"></div>
+          <div class="seg" style="background:#4ade80"></div>
+          <div class="seg" style="background:#4ade80"></div>
+        </div>
+        <div class="cosmetic-info">
+          <div class="cosmetic-name">Стандартный</div>
+          <div class="cosmetic-status">Использует цвет из настроек</div>
+        </div>
+        <button class="cosmetic-btn equip" data-action="equip" data-skin="default">Надеть</button>
       </div>
-      <button class="cosmetic-btn buy" data-action="buy" data-item="crown">Купить</button>
-    </div>
-    <div class="cosmetic-card" data-item="pirate">
-      <div class="cosmetic-icon">🏴‍☠️</div>
-      <div class="cosmetic-info">
-        <div class="cosmetic-name">Пиратская шляпа</div>
-        <div class="cosmetic-status">Цена: 75 монет</div>
+      <div class="cosmetic-card" data-skin="gold_emerald">
+        <div class="skin-preview">
+          <div class="seg" style="background:#fbbf24"></div>
+          <div class="seg" style="background:#4ade80"></div>
+          <div class="seg" style="background:#fbbf24"></div>
+          <div class="seg" style="background:#4ade80"></div>
+        </div>
+        <div class="cosmetic-info">
+          <div class="cosmetic-name">Золото-изумрудный</div>
+          <div class="cosmetic-status">Цена: 25 монет</div>
+        </div>
+        <button class="cosmetic-btn buy" data-action="buy" data-skin="gold_emerald">Купить</button>
       </div>
-      <button class="cosmetic-btn buy" data-action="buy" data-item="pirate">Купить</button>
+      <div class="cosmetic-card" data-skin="candy_cane">
+        <div class="skin-preview">
+          <div class="seg" style="background:#ef4444"></div>
+          <div class="seg" style="background:#ffffff"></div>
+          <div class="seg" style="background:#ef4444"></div>
+          <div class="seg" style="background:#ffffff"></div>
+        </div>
+        <div class="cosmetic-info">
+          <div class="cosmetic-name">Конфетная трость</div>
+          <div class="cosmetic-status">Цена: 25 монет</div>
+        </div>
+        <button class="cosmetic-btn buy" data-action="buy" data-skin="candy_cane">Купить</button>
+      </div>
+      <div class="cosmetic-card" data-skin="ocean">
+        <div class="skin-preview">
+          <div class="seg" style="background:#1e40af"></div>
+          <div class="seg" style="background:#60a5fa"></div>
+          <div class="seg" style="background:#1e40af"></div>
+          <div class="seg" style="background:#60a5fa"></div>
+        </div>
+        <div class="cosmetic-info">
+          <div class="cosmetic-name">Океан</div>
+          <div class="cosmetic-status">Цена: 30 монет</div>
+        </div>
+        <button class="cosmetic-btn buy" data-action="buy" data-skin="ocean">Купить</button>
+      </div>
+      <div class="cosmetic-card" data-skin="monster">
+        <div class="skin-preview">
+          <div class="seg" style="background:#111111"></div>
+          <div class="seg" style="background:#374151"></div>
+          <div class="seg" style="background:#6b7280"></div>
+          <div class="seg" style="background:#374151"></div>
+        </div>
+        <div class="cosmetic-info">
+          <div class="cosmetic-name">Монстр</div>
+          <div class="cosmetic-status">Цена: 35 монет</div>
+        </div>
+        <button class="cosmetic-btn buy" data-action="buy" data-skin="monster">Купить</button>
+      </div>
     </div>
   </div>
 </div>
 
-<!-- ============ ВЫБОР РЕЖИМА ============ -->
+<!-- ВЫБОР РЕЖИМА -->
 <div class="screen" id="mode-screen">
   <div class="top-bar">
-    <div class="coins">
-      <div class="coin-icon"></div>
-      <span class="coins-display">0</span>
-    </div>
+    <div class="coins"><div class="coin-icon"></div><span class="coins-display">0</span></div>
     <button class="back-btn" id="btn-mode-back">← Назад</button>
   </div>
   <h1>Выбери режим</h1>
@@ -412,16 +531,25 @@
       С ботами
       <span class="mode-desc">Большой мир 512×512, боты, яблоки, монеты за убийства</span>
     </button>
+    <button class="mode-btn mode-serpentarium" id="mode-serpentarium">
+      Серпентарий
+      <span class="mode-desc">Песочница 32×32: расставляйте змеек и яблоки, наблюдайте за их жизнью</span>
+    </button>
+    <button class="mode-btn mode-duel" id="mode-duel">
+      Дуэль
+      <span class="mode-desc">Поле 8×24, ты против бота. Победа — 3 монеты</span>
+    </button>
+    <button class="mode-btn mode-speed" id="mode-speed">
+      Скоростное поедание
+      <span class="mode-desc">60 секунд, поле 12×12. 1–4 яблока = 1💰 · 5–8 = 2💰 · 9+ = 3💰</span>
+    </button>
   </div>
 </div>
 
-<!-- ============ СЛОЖНОСТЬ (классика) ============ -->
+<!-- СЛОЖНОСТЬ -->
 <div class="screen" id="difficulty-screen">
   <div class="top-bar">
-    <div class="coins">
-      <div class="coin-icon"></div>
-      <span class="coins-display">0</span>
-    </div>
+    <div class="coins"><div class="coin-icon"></div><span class="coins-display">0</span></div>
     <button class="back-btn" id="btn-diff-back">← Назад</button>
   </div>
   <h1>Выбери сложность</h1>
@@ -434,7 +562,7 @@
   </div>
 </div>
 
-<!-- ============ ИГРА ============ -->
+<!-- ИГРА -->
 <div class="screen" id="game-screen">
   <div class="hud" id="hud-classic">
     <span>🍎 <span class="value" id="hud-score">0</span></span>
@@ -446,6 +574,26 @@
     <span>Длина: <span class="value" id="hud-blen">3</span></span>
     <span>💀 Убийств: <span class="value" id="hud-kills">0</span></span>
     <span>💰 <span class="coin-value" id="hud-bcoins">0</span></span>
+    <div class="boost-wrap">
+      <span style="font-size:0.85rem;color:#22d3ee;font-weight:700;">⚡</span>
+      <div class="boost-bar-bg"><div class="boost-bar" id="boost-bar"></div></div>
+      <span class="boost-label" id="boost-label">OK</span>
+    </div>
+  </div>
+  <div class="hud" id="hud-serp" style="display:none">
+    <span>🐍 Змеек: <span class="value" id="hud-serp-snakes">0</span></span>
+    <span>🍎 Яблок: <span class="value" id="hud-serp-apples">0</span></span>
+    <span>💀 Смертей: <span class="value" id="hud-serp-deaths">0</span></span>
+  </div>
+  <div class="hud" id="hud-duel" style="display:none">
+    <span>🐍 Ты: <span class="value" id="hud-duel-len">4</span></span>
+    <span>🤖 Бот: <span class="value" id="hud-duel-botlen">4</span></span>
+    <span>💰 <span class="coin-value" id="hud-duel-coins">0</span></span>
+  </div>
+  <div class="hud" id="hud-speed" style="display:none">
+    <span>🍎 <span class="value" id="hud-speed-score">0</span></span>
+    <span>⏱ <span class="timer" id="hud-speed-time">60</span></span>
+    <span>💰 <span class="coin-value" id="hud-speed-coins">0</span></span>
   </div>
   <div class="canvas-wrap">
     <canvas id="game"></canvas>
@@ -455,6 +603,102 @@
       <div>
         <button id="btn-restart">Ещё раз</button>
         <button class="secondary" id="btn-menu">В меню</button>
+      </div>
+    </div>
+    <button class="boost-btn" id="boost-btn" title="Ускорение (Shift)">⚡</button>
+
+    <!-- палитра песочницы -->
+    <div class="sandbox-palette" id="sandbox-palette" style="display:none">
+      <div class="palette-handle" id="palette-handle">
+        <span class="title">🛠 ПЕСОЧНИЦА</span>
+        <span class="arrow">▼</span>
+      </div>
+      <div class="palette-body">
+        <div class="palette-tabs">
+          <button class="palette-tab active" data-ptab="tools">Инструменты</button>
+          <button class="palette-tab" data-ptab="apples">🍎 Автоспавн</button>
+          <button class="palette-tab" data-ptab="snakes">🐍 Автоспавн</button>
+        </div>
+        <div class="palette-section active" id="ptab-tools">
+          <div class="palette-items">
+            <button class="palette-btn" data-tool="snake">
+              <span class="icon">🐍</span><span class="label">Змейка</span>
+            </button>
+            <button class="palette-btn" data-tool="apple">
+              <span class="icon">🍎</span><span class="label">Яблоко</span>
+            </button>
+            <button class="palette-btn danger" data-tool="delete">
+              <span class="icon">🗑</span><span class="label">Удалить</span>
+            </button>
+          </div>
+          <div class="spawn-options" id="spawn-options">
+            <div class="spawn-options-title">🐍 СПАВН ЗМЕЙКИ</div>
+            <div class="spawn-mode-row">
+              <button class="spawn-mode-btn active" id="spawn-mode-random">🎲 Случайный</button>
+              <button class="spawn-mode-btn" id="spawn-mode-custom">🎨 Свой</button>
+            </div>
+            <div class="custom-spawn-panel" id="custom-spawn-panel">
+              <div class="custom-row">
+                <label>Тело <input type="color" id="custom-body-color" value="#4ade80"></label>
+                <label>Глаза <input type="color" id="custom-eye-color" value="#0a0a0a"></label>
+                <label>Длина <input type="number" id="custom-length" min="2" max="12" value="4"></label>
+              </div>
+              <div class="custom-row">
+                <span style="font-size:0.75rem;color:#888;">Превью:</span>
+                <div class="custom-preview" id="custom-preview"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="palette-section" id="ptab-apples">
+          <div class="auto-row">
+            <label>Автоспавн</label>
+            <button class="auto-toggle" id="apple-auto-toggle">ВЫКЛ</button>
+          </div>
+          <div class="auto-row">
+            <label>Макс. яблок</label>
+            <input type="range" id="apple-max" min="1" max="32" value="20">
+            <span class="val" id="apple-max-val">20</span>
+          </div>
+          <div class="auto-row">
+            <label>Интервал</label>
+            <input type="range" id="apple-interval" min="0.5" max="10" step="0.5" value="3">
+            <span class="val" id="apple-interval-val">3.0с</span>
+          </div>
+          <div class="auto-row">
+            <label>Жизнь</label>
+            <input type="range" id="apple-lifetime" min="0" max="60" step="1" value="0">
+            <span class="val" id="apple-lifetime-val">∞</span>
+          </div>
+          <div class="auto-desc">0 = бесконечно (пока змейка не съест)</div>
+        </div>
+        <div class="palette-section" id="ptab-snakes">
+          <div class="auto-row">
+            <label>Автоспавн</label>
+            <button class="auto-toggle" id="snake-auto-toggle">ВЫКЛ</button>
+          </div>
+          <div class="auto-row">
+            <label>Макс. змеек</label>
+            <input type="range" id="snake-max" min="1" max="8" value="4">
+            <span class="val" id="snake-max-val">4</span>
+          </div>
+          <div class="auto-row">
+            <label>Интервал</label>
+            <input type="range" id="snake-interval" min="1" max="30" step="1" value="8">
+            <span class="val" id="snake-interval-val">8с</span>
+          </div>
+          <div class="auto-row">
+            <label>Жизнь</label>
+            <input type="range" id="snake-lifetime" min="0" max="120" step="5" value="0">
+            <span class="val" id="snake-lifetime-val">∞</span>
+          </div>
+          <div class="auto-desc">0 = бесконечно (пока не умрёт или не удалят)</div>
+        </div>
+        <div class="palette-stats">
+          <span>🐍 <span id="pal-snakes">0</span></span>
+          <span>🍎 <span id="pal-apples">0</span></span>
+          <span>💀 <span id="pal-deaths">0</span></span>
+        </div>
       </div>
     </div>
   </div>
@@ -468,22 +712,15 @@
    ЗВУКИ
    ========================================================== */
 const Sound = (function() {
-  let ctx = null;
-  let enabled = true;
-
+  let ctx = null, enabled = true;
   function ensureCtx() {
-    if (!ctx) {
-      try { ctx = new (window.AudioContext || window.webkitAudioContext)(); }
-      catch (e) { ctx = null; }
-    }
+    if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ctx = null; } }
     if (ctx && ctx.state === 'suspended') ctx.resume();
     return ctx;
   }
-
   function tone(freq, duration, type, volume, startTime, freqEnd) {
     if (!enabled) return;
-    const ac = ensureCtx();
-    if (!ac) return;
+    const ac = ensureCtx(); if (!ac) return;
     const t0 = startTime || ac.currentTime;
     const osc = ac.createOscillator();
     const gain = ac.createGain();
@@ -493,12 +730,9 @@ const Sound = (function() {
     gain.gain.setValueAtTime(0.0001, t0);
     gain.gain.exponentialRampToValueAtTime(volume || 0.15, t0 + 0.01);
     gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
-    osc.connect(gain);
-    gain.connect(ac.destination);
-    osc.start(t0);
-    osc.stop(t0 + duration + 0.05);
+    osc.connect(gain); gain.connect(ac.destination);
+    osc.start(t0); osc.stop(t0 + duration + 0.05);
   }
-
   return {
     setEnabled: function(v) { enabled = v; },
     unlock: function() { ensureCtx(); },
@@ -535,36 +769,35 @@ const Sound = (function() {
     win: function() {
       const ac = ensureCtx(); if (!ac || !enabled) return;
       const t = ac.currentTime;
-      [523, 659, 784, 1047, 1319].forEach(function(f, i) {
-        tone(f, 0.18, 'triangle', 0.12, t + i * 0.1);
-      });
-    }
+      [523, 659, 784, 1047, 1319].forEach(function(f, i) { tone(f, 0.18, 'triangle', 0.12, t + i * 0.1); });
+    },
+    boost: function() {
+      const ac = ensureCtx(); if (!ac || !enabled) return;
+      const t = ac.currentTime;
+      tone(400, 0.12, 'sawtooth', 0.1, t, 1200);
+    },
+    spawn: function() { tone(900, 0.08, 'sine', 0.12, null, 1400); }
   };
 })();
 
 /* ==========================================================
-   АНИМИРОВАННЫЙ ФОН
+   ФОН
    ========================================================== */
 (function initBackground() {
   const bg = document.getElementById('bg-canvas');
   const bctx = bg.getContext('2d');
   let W, H;
   function resize() { W = bg.width = window.innerWidth; H = bg.height = window.innerHeight; }
-  resize();
-  window.addEventListener('resize', resize);
-
+  resize(); window.addEventListener('resize', resize);
   const segCount = 14, segRadius = 14, spacing = 16;
   let path = [];
   let head = { x: W * 0.3, y: H * 0.3 };
-  let angle = Math.random() * Math.PI * 2;
-  let angleTarget = angle;
+  let angle = Math.random() * Math.PI * 2, angleTarget = angle;
   for (let i = 0; i < 400; i++) path.push({ x: head.x - i * 2, y: head.y });
   const colors = ['#4ade80', '#22d3ee', '#a78bfa', '#f472b6', '#fbbf24'];
   let colorIdx = 0, colorTimer = 0, lastTime = performance.now();
-
   function loop(now) {
-    const dt = Math.min(50, now - lastTime) / 16.67;
-    lastTime = now;
+    const dt = Math.min(50, now - lastTime) / 16.67; lastTime = now;
     if (Math.random() < 0.02) angleTarget = angle + (Math.random() - 0.5) * Math.PI * 0.9;
     if (head.x < W * 0.15) angleTarget = 0;
     if (head.x > W * 0.85) angleTarget = Math.PI;
@@ -575,29 +808,22 @@ const Sound = (function() {
     while (diff < -Math.PI) diff += Math.PI * 2;
     angle += diff * 0.05 * dt;
     const speed = 2.2 * dt;
-    head.x += Math.cos(angle) * speed;
-    head.y += Math.sin(angle) * speed;
+    head.x += Math.cos(angle) * speed; head.y += Math.sin(angle) * speed;
     path.unshift({ x: head.x, y: head.y });
     if (path.length > 500) path.pop();
     bctx.clearRect(0, 0, W, H);
     const g = bctx.createRadialGradient(W/2, H/2, 0, W/2, H/2, Math.max(W, H));
-    g.addColorStop(0, 'rgba(30, 41, 82, 0.35)');
-    g.addColorStop(1, 'rgba(26, 26, 46, 0)');
-    bctx.fillStyle = g;
-    bctx.fillRect(0, 0, W, H);
+    g.addColorStop(0, 'rgba(30, 41, 82, 0.35)'); g.addColorStop(1, 'rgba(26, 26, 46, 0)');
+    bctx.fillStyle = g; bctx.fillRect(0, 0, W, H);
     colorTimer += dt;
     if (colorTimer > 180) { colorTimer = 0; colorIdx = (colorIdx + 1) % colors.length; }
     const baseColor = colors[colorIdx];
     for (let i = segCount - 1; i >= 0; i--) {
       const idx = Math.min(path.length - 1, i * spacing);
-      const p = path[idx];
-      if (!p) continue;
-      const t = 1 - i / segCount;
-      const r = segRadius * (0.4 + t * 0.6);
-      bctx.beginPath();
-      bctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-      bctx.fillStyle = hexToRgba(baseColor, 0.06 + t * 0.14);
-      bctx.fill();
+      const p = path[idx]; if (!p) continue;
+      const t = 1 - i / segCount, r = segRadius * (0.4 + t * 0.6);
+      bctx.beginPath(); bctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+      bctx.fillStyle = hexToRgba(baseColor, 0.06 + t * 0.14); bctx.fill();
     }
     requestAnimationFrame(loop);
   }
@@ -611,52 +837,107 @@ const Sound = (function() {
 /* ==========================================================
    СОХРАНЕНИЕ
    ========================================================== */
-const STORAGE_KEY = 'snake_game_v5';
+const STORAGE_KEY = 'snake_game_v9';
 const defaultSave = {
-  coins: 0, owned: [], equipped: 'none',
-  snakeColor: '#4ade80', bgColor: '#111827', sound: true
+  coins: 0,
+  owned: [],
+  ownedAccessories: [],
+  ownedSkins: [],
+  equipped: 'none',
+  equippedSkin: 'default',
+  snakeColor: '#4ade80',
+  bgColor: '#111827',
+  sound: true
 };
 let save;
 try {
   const raw = localStorage.getItem(STORAGE_KEY);
   save = raw ? Object.assign({}, defaultSave, JSON.parse(raw)) : Object.assign({}, defaultSave);
 } catch (e) { save = Object.assign({}, defaultSave); }
-if (!Array.isArray(save.owned)) save.owned = [];
-save.owned = save.owned.filter(function(x) { return x === 'crown' || x === 'pirate'; });
+if (!Array.isArray(save.ownedAccessories)) {
+  save.ownedAccessories = Array.isArray(save.owned) ? save.owned.slice() : [];
+}
+save.ownedAccessories = save.ownedAccessories.filter(function(x) { return x === 'crown' || x === 'pirate'; });
+if (!Array.isArray(save.ownedSkins)) save.ownedSkins = [];
+const VALID_SKINS = ['gold_emerald', 'candy_cane', 'ocean', 'monster'];
+save.ownedSkins = save.ownedSkins.filter(function(x) { return VALID_SKINS.indexOf(x) !== -1; });
 if (save.equipped !== 'crown' && save.equipped !== 'pirate') save.equipped = 'none';
+if (save.equippedSkin !== 'default' && VALID_SKINS.indexOf(save.equippedSkin) === -1) save.equippedSkin = 'default';
 if (typeof save.sound !== 'boolean') save.sound = true;
-function persist() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(save)); } catch (e) {} }
+function persist() {
+  save.owned = save.ownedAccessories.slice();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(save)); } catch (e) {}
+}
 Sound.setEnabled(save.sound);
 
 const settings = {
   get snakeColor() { return save.snakeColor; },
-  set snakeColor(v) { save.snakeColor = v; persist(); },
+  set snakeColor(v) { save.snakeColor = v; save.equippedSkin = 'default'; persist(); },
   get bgColor() { return save.bgColor; },
   set bgColor(v) { save.bgColor = v; persist(); }
 };
 
 /* ==========================================================
-   ОБЩЕЕ СОСТОЯНИЕ
+   СКИНЫ
    ========================================================== */
-let currentMode = 'classic'; // 'classic' | 'bots'
+const SKINS = {
+  default:     { name: 'Стандартный',      price: 0,  colors: null, eyes: '#0a0a0a' },
+  gold_emerald:{ name: 'Золото-изумрудный',price: 25, colors: ['#fbbf24','#4ade80'], eyes: '#ffffff' },
+  candy_cane:  { name: 'Конфетная трость', price: 25, colors: ['#ef4444','#ffffff'], eyes: '#fbbf24' },
+  ocean:       { name: 'Океан',            price: 30, colors: ['#1e40af','#60a5fa'], eyes: '#0a0a0a' },
+  monster:     { name: 'Монстр',           price: 35, colors: ['#111111','#374151','#6b7280'], eyes: '#ef4444' }
+};
+function getSnakeColor(index, isHead) {
+  const skinKey = save.equippedSkin || 'default';
+  const skin = SKINS[skinKey] || SKINS.default;
+  if (!skin.colors) return isHead ? lighten(settings.snakeColor, 25) : settings.snakeColor;
+  const c = skin.colors[index % skin.colors.length];
+  return isHead ? lighten(c, 20) : c;
+}
+function getEyeColor() {
+  const skinKey = save.equippedSkin || 'default';
+  const skin = SKINS[skinKey] || SKINS.default;
+  return skin.eyes || '#0a0a0a';
+}
+
+/* ==========================================================
+   СОСТОЯНИЕ
+   ========================================================== */
+let currentMode = 'classic';
 let canvas, ctx;
 let renderRAF = null;
-
-/* Классика */
-let boardSize = 8;
-let cellSize  = 0;
-let snake, dir, nextDir, food, score;
+let loopTimer = null;
 let running = false, paused = false, gameOver = false, win = false;
-let loopTimer = null, tickMs = 150;
 
-/* Эффекты (общие) */
+let boardSize = 8;
+let cellSize = 0;
+let snake, dir, nextDir, food, score;
+let tickMs = 150;
+
 let particles = [];
 let floatTexts = [];
 
-/* Боты-режим */
 const BOTS_WORLD = 512;
-const VIEW_CELLS = 14;
+const VIEW_CELLS = 22;
 let botsWorld = null;
+
+const BOOST_DURATION = 6000;
+const BOOST_COOLDOWN = 40000;
+const BOOST_FACTOR = 1.33;
+
+/* Песочница */
+const SERP_WORLD = 32;
+const SERP_VIEW = 32;
+let serp = null;
+
+/* Дуэль */
+const DUEL_W = 8, DUEL_H = 24;
+let duel = null;
+
+/* Скоростное поедание */
+const SPEED_SIZE = 12;
+const SPEED_TIME = 60; // сек
+let speed = null;
 
 /* ==========================================================
    ЭКРАНЫ
@@ -669,37 +950,26 @@ const screens = {
   difficulty: document.getElementById('difficulty-screen'),
   game:       document.getElementById('game-screen')
 };
-
 function showScreen(name) {
   Object.keys(screens).forEach(function(k) { screens[k].classList.remove('active'); });
   if (screens[name]) screens[name].classList.add('active');
   updateCoinsUI();
 }
-
 function updateCoinsUI() {
-  const menuCoins = document.getElementById('menu-coins');
-  if (menuCoins) menuCoins.textContent = save.coins;
+  const mc = document.getElementById('menu-coins'); if (mc) mc.textContent = save.coins;
   document.querySelectorAll('.coins-display').forEach(function(el) { el.textContent = save.coins; });
-  const a = document.getElementById('hud-coins');  if (a) a.textContent = save.coins;
+  const a = document.getElementById('hud-coins'); if (a) a.textContent = save.coins;
   const b = document.getElementById('hud-bcoins'); if (b) b.textContent = save.coins;
+  const c = document.getElementById('hud-duel-coins'); if (c) c.textContent = save.coins;
+  const d = document.getElementById('hud-speed-coins'); if (d) d.textContent = save.coins;
 }
-
 function showToast(text) {
-  const toast = document.getElementById('toast');
-  if (!toast) return;
-  toast.textContent = text;
-  toast.classList.add('show');
+  const toast = document.getElementById('toast'); if (!toast) return;
+  toast.textContent = text; toast.classList.add('show');
   clearTimeout(toast._t);
   toast._t = setTimeout(function() { toast.classList.remove('show'); }, 2200);
 }
-
-/* ==========================================================
-   НАВИГАЦИЯ
-   ========================================================== */
-function bind(id, fn) {
-  const el = document.getElementById(id);
-  if (el) el.onclick = fn;
-}
+function bind(id, fn) { const el = document.getElementById(id); if (el) el.onclick = fn; }
 
 bind('btn-play', function() { Sound.click(); showScreen('mode'); });
 bind('btn-cosmetics', function() { Sound.click(); renderCosmetics(); showScreen('cosmetics'); });
@@ -708,27 +978,31 @@ bind('btn-settings-back', function() { Sound.click(); showScreen('menu'); });
 bind('btn-cosmetics-back', function() { Sound.click(); showScreen('menu'); });
 bind('btn-mode-back', function() { Sound.click(); showScreen('menu'); });
 bind('btn-diff-back', function() { Sound.click(); showScreen('mode'); });
-bind('btn-menu', function() {
-  Sound.click();
-  stopAllLoops();
-  showScreen('menu');
-});
+bind('btn-menu', function() { Sound.click(); stopAllLoops(); showScreen('menu'); });
 
 document.querySelectorAll('button').forEach(function(btn) {
   btn.addEventListener('mouseenter', function() { Sound.hover(); });
 });
 document.addEventListener('click', function() { Sound.unlock(); }, { once: true });
 
-/* Режим */
-bind('mode-classic', function() {
-  Sound.click();
-  currentMode = 'classic';
-  showScreen('difficulty');
-});
-bind('mode-bots', function() {
-  Sound.click();
-  currentMode = 'bots';
-  startBotsGame();
+bind('mode-classic', function() { Sound.click(); currentMode = 'classic'; showScreen('difficulty'); });
+bind('mode-bots', function() { Sound.click(); currentMode = 'bots'; startBotsGame(); });
+bind('mode-serpentarium', function() { Sound.click(); currentMode = 'serp'; startSerpGame(); });
+bind('mode-duel', function() { Sound.click(); currentMode = 'duel'; startDuelGame(); });
+bind('mode-speed', function() { Sound.click(); currentMode = 'speed'; startSpeedGame(); });
+
+/* ==========================================================
+   ВКЛАДКИ КОСМЕТИКИ
+   ========================================================== */
+document.querySelectorAll('.tab-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    Sound.click();
+    const tab = btn.dataset.tab;
+    document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.toggle('active', b === btn); });
+    document.querySelectorAll('.cosmetics-panel').forEach(function(p) {
+      p.classList.toggle('active', p.id === 'panel-' + tab);
+    });
+  });
 });
 
 /* ==========================================================
@@ -739,16 +1013,14 @@ const bgColorInput    = document.getElementById('bg-color');
 const soundToggle     = document.getElementById('sound-toggle');
 const previewBox      = document.getElementById('preview-box');
 const previewSnakes   = previewBox.querySelectorAll('.preview-snake');
-
 function updatePreview() {
   previewBox.style.background = settings.bgColor;
-  previewSnakes.forEach(function(s) { s.style.background = settings.snakeColor; });
+  previewSnakes.forEach(function(s, i) { s.style.background = getSnakeColor(i + 1, false); });
 }
 snakeColorInput.value = settings.snakeColor;
 bgColorInput.value    = settings.bgColor;
 soundToggle.checked   = save.sound;
 updatePreview();
-
 snakeColorInput.oninput = function(e) { settings.snakeColor = e.target.value; updatePreview(); };
 bgColorInput.oninput    = function(e) { settings.bgColor    = e.target.value; updatePreview(); };
 soundToggle.onchange    = function(e) {
@@ -759,86 +1031,125 @@ soundToggle.onchange    = function(e) {
 /* ==========================================================
    КОСМЕТИКА
    ========================================================== */
-const COSMETICS = {
+const ACCESSORIES = {
   crown:  { name: 'Корона',          price: 50 },
   pirate: { name: 'Пиратская шляпа', price: 75 }
 };
-function isOwned(item) { return save.owned.indexOf(item) !== -1; }
+function isAccOwned(item) { return save.ownedAccessories.indexOf(item) !== -1; }
+function isSkinOwned(key) { return key === 'default' || save.ownedSkins.indexOf(key) !== -1; }
 
 function renderCosmetics() {
-  document.querySelectorAll('.cosmetic-card').forEach(function(card) {
-    const item   = card.dataset.item;
-    const btn    = card.querySelector('.cosmetic-btn');
+  document.querySelectorAll('#accessories-grid .cosmetic-card').forEach(function(card) {
+    const item = card.dataset.item;
+    const btn = card.querySelector('.cosmetic-btn');
     const status = card.querySelector('.cosmetic-status');
     card.classList.remove('owned', 'equipped');
-
     if (item === 'none') {
       if (save.equipped === 'none') {
         card.classList.add('equipped');
-        btn.textContent = 'Надето';
-        btn.className = 'cosmetic-btn equipped';
-        btn.disabled = true;
+        btn.textContent = 'Надето'; btn.className = 'cosmetic-btn equipped'; btn.disabled = true;
       } else {
-        btn.textContent = 'Надеть';
-        btn.className = 'cosmetic-btn equip';
-        btn.disabled = false;
-        btn.dataset.action = 'equip';
-        btn.dataset.item = 'none';
+        btn.textContent = 'Надеть'; btn.className = 'cosmetic-btn equip'; btn.disabled = false;
+        btn.dataset.action = 'equip'; btn.dataset.item = 'none';
       }
       return;
     }
-
-    if (isOwned(item)) {
+    if (isAccOwned(item)) {
       card.classList.add('owned');
       status.textContent = 'Куплено';
       if (save.equipped === item) {
         card.classList.add('equipped');
-        btn.textContent = 'Надето';
-        btn.className = 'cosmetic-btn equipped';
-        btn.disabled = true;
+        btn.textContent = 'Надето'; btn.className = 'cosmetic-btn equipped'; btn.disabled = true;
       } else {
-        btn.textContent = 'Надеть';
-        btn.className = 'cosmetic-btn equip';
-        btn.disabled = false;
-        btn.dataset.action = 'equip';
-        btn.dataset.item = item;
+        btn.textContent = 'Надеть'; btn.className = 'cosmetic-btn equip'; btn.disabled = false;
+        btn.dataset.action = 'equip'; btn.dataset.item = item;
       }
     } else {
-      status.textContent = 'Цена: ' + COSMETICS[item].price + ' монет';
-      btn.textContent = 'Купить';
-      btn.className = 'cosmetic-btn buy';
-      btn.disabled = save.coins < COSMETICS[item].price;
-      btn.dataset.action = 'buy';
-      btn.dataset.item = item;
+      status.textContent = 'Цена: ' + ACCESSORIES[item].price + ' монет';
+      btn.textContent = 'Купить'; btn.className = 'cosmetic-btn buy';
+      btn.disabled = save.coins < ACCESSORIES[item].price;
+      btn.dataset.action = 'buy'; btn.dataset.item = item;
     }
   });
+
+  document.querySelectorAll('#skins-grid .cosmetic-card').forEach(function(card) {
+    const key = card.dataset.skin;
+    const btn = card.querySelector('.cosmetic-btn');
+    const status = card.querySelector('.cosmetic-status');
+    const skin = SKINS[key];
+    card.classList.remove('owned', 'equipped');
+    if (key === 'default') {
+      if (save.equippedSkin === 'default') {
+        card.classList.add('equipped');
+        btn.textContent = 'Надето'; btn.className = 'cosmetic-btn equipped'; btn.disabled = true;
+      } else {
+        btn.textContent = 'Надеть'; btn.className = 'cosmetic-btn equip'; btn.disabled = false;
+        btn.dataset.action = 'equip'; btn.dataset.skin = 'default';
+      }
+      return;
+    }
+    if (isSkinOwned(key)) {
+      card.classList.add('owned');
+      status.textContent = 'Куплено';
+      if (save.equippedSkin === key) {
+        card.classList.add('equipped');
+        btn.textContent = 'Надето'; btn.className = 'cosmetic-btn equipped'; btn.disabled = true;
+      } else {
+        btn.textContent = 'Надеть'; btn.className = 'cosmetic-btn equip'; btn.disabled = false;
+        btn.dataset.action = 'equip'; btn.dataset.skin = key;
+      }
+    } else {
+      status.textContent = 'Цена: ' + skin.price + ' монет';
+      btn.textContent = 'Купить'; btn.className = 'cosmetic-btn buy';
+      btn.disabled = save.coins < skin.price;
+      btn.dataset.action = 'buy'; btn.dataset.skin = key;
+    }
+  });
+  updatePreview();
 }
 
-document.querySelector('.cosmetics-grid').addEventListener('click', function(e) {
-  const btn = e.target.closest('.cosmetic-btn');
-  if (!btn || btn.disabled) return;
-  const action = btn.dataset.action;
-  const item   = btn.dataset.item;
+document.querySelector('#panel-accessories').addEventListener('click', function(e) {
+  const btn = e.target.closest('.cosmetic-btn'); if (!btn || btn.disabled) return;
+  const action = btn.dataset.action, item = btn.dataset.item;
   if (!action || !item) return;
-
   if (action === 'equip') {
-    if (item !== 'none' && !isOwned(item)) return;
+    if (item !== 'none' && !isAccOwned(item)) return;
     save.equipped = item; persist(); renderCosmetics(); Sound.equip();
-    showToast(item === 'none' ? 'Аксессуар снят' : '✅ Надето: ' + COSMETICS[item].name);
+    showToast(item === 'none' ? 'Аксессуар снят' : '✅ Надето: ' + ACCESSORIES[item].name);
     return;
   }
   if (action === 'buy') {
-    if (isOwned(item)) return;
-    const price = COSMETICS[item].price;
+    if (isAccOwned(item)) return;
+    const price = ACCESSORIES[item].price;
     if (save.coins < price) { Sound.error(); showToast('❌ Недостаточно монет!'); return; }
-    save.coins -= price; save.owned.push(item); save.equipped = item;
+    save.coins -= price; save.ownedAccessories.push(item); save.equipped = item;
     persist(); renderCosmetics(); updateCoinsUI(); Sound.buy();
-    showToast('✅ Куплено и надето: ' + COSMETICS[item].name);
+    showToast('✅ Куплено и надето: ' + ACCESSORIES[item].name);
+  }
+});
+
+document.querySelector('#panel-skins').addEventListener('click', function(e) {
+  const btn = e.target.closest('.cosmetic-btn'); if (!btn || btn.disabled) return;
+  const action = btn.dataset.action, key = btn.dataset.skin;
+  if (!action || !key) return;
+  if (action === 'equip') {
+    if (!isSkinOwned(key)) return;
+    save.equippedSkin = key; persist(); renderCosmetics(); Sound.equip();
+    showToast('🎨 Надет скин: ' + SKINS[key].name);
+    return;
+  }
+  if (action === 'buy') {
+    if (isSkinOwned(key)) return;
+    const price = SKINS[key].price;
+    if (save.coins < price) { Sound.error(); showToast('❌ Недостаточно монет!'); return; }
+    save.coins -= price; save.ownedSkins.push(key); save.equippedSkin = key;
+    persist(); renderCosmetics(); updateCoinsUI(); Sound.buy();
+    showToast('🎨 Куплен и надет скин: ' + SKINS[key].name);
   }
 });
 
 /* ==========================================================
-   ВЫБОР СЛОЖНОСТИ (классика)
+   СЛОЖНОСТЬ
    ========================================================== */
 document.querySelectorAll('.diff-btn').forEach(function(btn) {
   btn.addEventListener('click', function() {
@@ -858,6 +1169,9 @@ const overlayTitle = document.getElementById('overlay-title');
 const overlayText  = document.getElementById('overlay-text');
 const hudClassic = document.getElementById('hud-classic');
 const hudBots    = document.getElementById('hud-bots');
+const hudSerp    = document.getElementById('hud-serp');
+const hudDuel    = document.getElementById('hud-duel');
+const hudSpeed   = document.getElementById('hud-speed');
 const hudScore   = document.getElementById('hud-score');
 const hudLen     = document.getElementById('hud-len');
 const hudCoinsEl = document.getElementById('hud-coins');
@@ -865,8 +1179,117 @@ const hudBScore  = document.getElementById('hud-bscore');
 const hudBLen    = document.getElementById('hud-blen');
 const hudKills   = document.getElementById('hud-kills');
 const hudBCoins  = document.getElementById('hud-bcoins');
+const hudSerpSnakes = document.getElementById('hud-serp-snakes');
+const hudSerpApples = document.getElementById('hud-serp-apples');
+const hudSerpDeaths = document.getElementById('hud-serp-deaths');
+const hudDuelLen    = document.getElementById('hud-duel-len');
+const hudDuelBotLen = document.getElementById('hud-duel-botlen');
+const hudDuelCoins  = document.getElementById('hud-duel-coins');
+const hudSpeedScore = document.getElementById('hud-speed-score');
+const hudSpeedTime  = document.getElementById('hud-speed-time');
+const hudSpeedCoins = document.getElementById('hud-speed-coins');
 const gameHint   = document.getElementById('game-hint');
+const boostBarEl = document.getElementById('boost-bar');
+const boostLabelEl = document.getElementById('boost-label');
+const boostBtnEl = document.getElementById('boost-btn');
+const sandboxPalette = document.getElementById('sandbox-palette');
+const palSnakesEl = document.getElementById('pal-snakes');
+const palApplesEl = document.getElementById('pal-apples');
+const palDeathsEl = document.getElementById('pal-deaths');
 
+function hideAllHud() {
+  hudClassic.style.display = 'none';
+  hudBots.style.display = 'none';
+  hudSerp.style.display = 'none';
+  hudDuel.style.display = 'none';
+  hudSpeed.style.display = 'none';
+}
+
+/* ===== UI вкладок палитры ===== */
+document.querySelectorAll('.palette-tab').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    Sound.click();
+    const tab = btn.dataset.ptab;
+    document.querySelectorAll('.palette-tab').forEach(function(b) { b.classList.toggle('active', b === btn); });
+    document.querySelectorAll('.palette-section').forEach(function(s) {
+      s.classList.toggle('active', s.id === 'ptab-' + tab);
+    });
+  });
+});
+
+/* ===== UI настроек спавна змейки ===== */
+const spawnOptionsEl   = document.getElementById('spawn-options');
+const spawnModeRandom  = document.getElementById('spawn-mode-random');
+const spawnModeCustom  = document.getElementById('spawn-mode-custom');
+const customSpawnPanel = document.getElementById('custom-spawn-panel');
+const customBodyColor  = document.getElementById('custom-body-color');
+const customEyeColor   = document.getElementById('custom-eye-color');
+const customLength     = document.getElementById('custom-length');
+const customPreviewEl  = document.getElementById('custom-preview');
+let spawnMode = 'random';
+
+function updateCustomPreview() {
+  if (!customPreviewEl) return;
+  customPreviewEl.innerHTML = '';
+  const len = Math.max(2, Math.min(12, parseInt(customLength.value, 10) || 4));
+  for (let i = 0; i < len; i++) {
+    const seg = document.createElement('div');
+    seg.className = 'seg';
+    seg.style.background = customBodyColor.value;
+    customPreviewEl.appendChild(seg);
+  }
+  const headSeg = customPreviewEl.firstChild;
+  if (headSeg) {
+    headSeg.style.position = 'relative';
+    headSeg.innerHTML = '<span style="position:absolute;top:3px;left:1px;width:2.5px;height:2.5px;border-radius:50%;background:' + customEyeColor.value + ';"></span>' +
+                        '<span style="position:absolute;top:3px;right:1px;width:2.5px;height:2.5px;border-radius:50%;background:' + customEyeColor.value + ';"></span>';
+  }
+}
+customBodyColor.addEventListener('input', updateCustomPreview);
+customEyeColor.addEventListener('input', updateCustomPreview);
+customLength.addEventListener('input', updateCustomPreview);
+
+spawnModeRandom.addEventListener('click', function() {
+  Sound.click();
+  spawnMode = 'random';
+  spawnModeRandom.classList.add('active');
+  spawnModeCustom.classList.remove('active');
+  customSpawnPanel.classList.remove('show');
+});
+spawnModeCustom.addEventListener('click', function() {
+  Sound.click();
+  spawnMode = 'custom';
+  spawnModeCustom.classList.add('active');
+  spawnModeRandom.classList.remove('active');
+  customSpawnPanel.classList.add('show');
+  updateCustomPreview();
+});
+
+function updateSpawnOptionsVisibility() {
+  if (serpTool === 'snake') spawnOptionsEl.classList.add('show');
+  else spawnOptionsEl.classList.remove('show');
+}
+updateCustomPreview();
+
+/* ===== UI автоспавна ===== */
+const appleAutoToggle   = document.getElementById('apple-auto-toggle');
+const appleMaxEl        = document.getElementById('apple-max');
+const appleIntervalEl   = document.getElementById('apple-interval');
+const appleLifetimeEl   = document.getElementById('apple-lifetime');
+const appleMaxVal       = document.getElementById('apple-max-val');
+const appleIntervalVal  = document.getElementById('apple-interval-val');
+const appleLifetimeVal  = document.getElementById('apple-lifetime-val');
+const snakeAutoToggle   = document.getElementById('snake-auto-toggle');
+const snakeMaxEl        = document.getElementById('snake-max');
+const snakeIntervalEl   = document.getElementById('snake-interval');
+const snakeLifetimeEl   = document.getElementById('snake-lifetime');
+const snakeMaxVal       = document.getElementById('snake-max-val');
+const snakeIntervalVal  = document.getElementById('snake-interval-val');
+const snakeLifetimeVal  = document.getElementById('snake-lifetime-val');
+
+/* ==========================================================
+   ОБЩИЕ ЦИКЛЫ
+   ========================================================== */
 function stopAllLoops() {
   if (loopTimer) { clearInterval(loopTimer); loopTimer = null; }
   if (renderRAF) { cancelAnimationFrame(renderRAF); renderRAF = null; }
@@ -879,16 +1302,65 @@ function startRenderLoop() {
     updateEffects(1);
     if (currentMode === 'classic') drawClassic();
     else if (currentMode === 'bots') drawBots();
+    else if (currentMode === 'serp') drawSerp();
+    else if (currentMode === 'duel') drawDuel();
+    else if (currentMode === 'speed') drawSpeed();
+    updateBoostUI();
     renderRAF = requestAnimationFrame(frame);
   }
   renderRAF = requestAnimationFrame(frame);
 }
 
+function updateBoostUI() {
+  if (currentMode !== 'bots' || !botsWorld) {
+    if (boostBtnEl) boostBtnEl.style.display = 'none';
+    return;
+  }
+  if (boostBtnEl) boostBtnEl.style.display = 'flex';
+  const p = botsWorld.player;
+  const now = performance.now();
+  let fillPct = 0, label = '', state = '';
+  if (!p.alive) { fillPct = 0; label = '—'; state = 'on-cooldown'; }
+  else if (now < p.boostUntil) {
+    fillPct = ((p.boostUntil - now) / BOOST_DURATION) * 100;
+    label = ((p.boostUntil - now) / 1000).toFixed(1);
+    state = 'active';
+  } else if (now < p.boostCooldownUntil) {
+    fillPct = (1 - (p.boostCooldownUntil - now) / BOOST_COOLDOWN) * 100;
+    label = Math.ceil((p.boostCooldownUntil - now) / 1000) + 's';
+    state = 'on-cooldown';
+  } else { fillPct = 100; label = 'OK'; state = ''; }
+  if (boostBarEl) {
+    boostBarEl.style.width = fillPct + '%';
+    boostBarEl.className = 'boost-bar' + (state === 'active' ? ' active' : '');
+  }
+  if (boostLabelEl) boostLabelEl.textContent = label;
+  if (boostBtnEl) {
+    boostBtnEl.className = 'boost-btn' + (state ? ' ' + state : '');
+    boostBtnEl.disabled = (state === 'on-cooldown');
+  }
+}
+
+boostBtnEl.addEventListener('click', function() { tryPlayerBoost(); });
+boostBtnEl.addEventListener('touchstart', function(e) { e.preventDefault(); tryPlayerBoost(); }, { passive: false });
+
+function tryPlayerBoost() {
+  if (!botsWorld || !running || gameOver || paused) return;
+  const p = botsWorld.player;
+  if (!p.alive) return;
+  const now = performance.now();
+  if (now < p.boostUntil) return;
+  if (now < p.boostCooldownUntil) { Sound.error(); return; }
+  p.boostUntil = now + BOOST_DURATION;
+  p.boostCooldownUntil = now + BOOST_COOLDOWN;
+  Sound.boost();
+}
+
 /* ==========================================================
    ЭФФЕКТЫ
    ========================================================== */
-function spawnEatEffect(cx, cy) {
-  const n = 14;
+function spawnEatEffect(cx, cy, worldSpace) {
+  const n = 12;
   for (let i = 0; i < n; i++) {
     const a = (Math.PI * 2 * i) / n + Math.random() * 0.5;
     const speed = 1.5 + Math.random() * 2.5;
@@ -897,22 +1369,15 @@ function spawnEatEffect(cx, cy) {
       vx: Math.cos(a) * speed, vy: Math.sin(a) * speed,
       life: 0, maxLife: 30 + Math.random() * 15,
       color: Math.random() < 0.5 ? '#ef4444' : '#fbbf24',
-      size: 2 + Math.random() * 3
+      size: 2 + Math.random() * 3,
+      worldSpace: !!worldSpace
     });
   }
-  floatTexts.push({
-    x: cx, y: cy, vy: -0.9, life: 0, maxLife: 55,
-    text: '+1', color: '#fbbf24'
-  });
-  particles.push({
-    x: cx, y: cy, vx: 0, vy: 0,
-    life: 0, maxLife: 22, color: '#fff', size: 0,
-    ring: true, ringRadius: 0
-  });
+  floatTexts.push({ x: cx, y: cy, vy: -0.9, life: 0, maxLife: 55, text: '+1', color: '#fbbf24', worldSpace: !!worldSpace });
+  particles.push({ x: cx, y: cy, vx: 0, vy: 0, life: 0, maxLife: 22, color: '#fff', size: 0, ring: true, ringRadius: 0, worldSpace: !!worldSpace });
 }
-
-function spawnKillEffect(cx, cy) {
-  for (let i = 0; i < 24; i++) {
+function spawnKillEffect(cx, cy, worldSpace) {
+  for (let i = 0; i < 20; i++) {
     const a = Math.random() * Math.PI * 2;
     const speed = 2 + Math.random() * 4;
     particles.push({
@@ -920,15 +1385,12 @@ function spawnKillEffect(cx, cy) {
       vx: Math.cos(a) * speed, vy: Math.sin(a) * speed,
       life: 0, maxLife: 40 + Math.random() * 20,
       color: Math.random() < 0.5 ? '#fbbf24' : '#f87171',
-      size: 2 + Math.random() * 3
+      size: 2 + Math.random() * 3,
+      worldSpace: !!worldSpace
     });
   }
-  floatTexts.push({
-    x: cx, y: cy, vy: -1, life: 0, maxLife: 70,
-    text: '+4 💰', color: '#fbbf24'
-  });
+  floatTexts.push({ x: cx, y: cy, vy: -1, life: 0, maxLife: 70, text: '💀', color: '#f87171', worldSpace: !!worldSpace });
 }
-
 function updateEffects(dt) {
   for (let i = particles.length - 1; i >= 0; i--) {
     const p = particles[i];
@@ -943,34 +1405,33 @@ function updateEffects(dt) {
     if (t.life >= t.maxLife) floatTexts.splice(i, 1);
   }
 }
-
-function drawEffects(cellSizeRef) {
-  const cs = cellSizeRef || cellSize || 20;
+function drawEffectsOnCanvas(cs, worldToScreen) {
   particles.forEach(function(p) {
     const a = 1 - p.life / p.maxLife;
+    let sx, sy, size, r;
+    if (p.worldSpace && worldToScreen) {
+      const s = worldToScreen(p.x, p.y); sx = s.x; sy = s.y;
+      size = p.size * cs * 0.4; r = (p.ringRadius || 10);
+    } else { sx = p.x; sy = p.y; size = p.size; r = p.ringRadius || 10; }
     if (p.ring) {
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.ringRadius, 0, Math.PI * 2);
+      ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2);
       ctx.strokeStyle = 'rgba(255,255,255,' + (a * 0.8) + ')';
-      ctx.lineWidth = 2;
-      ctx.stroke();
+      ctx.lineWidth = 2; ctx.stroke();
     } else {
-      ctx.globalAlpha = a;
-      ctx.fillStyle = p.color;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.size * a, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.globalAlpha = a; ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(sx, sy, size * a, 0, Math.PI * 2); ctx.fill();
       ctx.globalAlpha = 1;
     }
   });
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   floatTexts.forEach(function(t) {
     const a = 1 - t.life / t.maxLife;
-    ctx.globalAlpha = a;
-    ctx.fillStyle = t.color;
+    let sx, sy;
+    if (t.worldSpace && worldToScreen) { const s = worldToScreen(t.x, t.y); sx = s.x; sy = s.y; }
+    else { sx = t.x; sy = t.y; }
+    ctx.globalAlpha = a; ctx.fillStyle = t.color;
     ctx.font = 'bold ' + Math.max(12, cs * 0.7) + 'px sans-serif';
-    ctx.fillText(t.text, t.x, t.y);
+    ctx.fillText(t.text, sx, sy);
     ctx.globalAlpha = 1;
   });
 }
@@ -980,222 +1441,175 @@ function drawEffects(cellSizeRef) {
    ========================================================== */
 function startClassicGame() {
   showScreen('game');
+  hideAllHud();
   hudClassic.style.display = 'flex';
-  hudBots.style.display = 'none';
+  sandboxPalette.style.display = 'none';
   gameHint.textContent = 'Управление: стрелки / WASD · Пауза: пробел';
 
   const maxSide = Math.min(window.innerWidth - 40, window.innerHeight - 180, 560);
   cellSize = Math.floor(maxSide / boardSize);
   if (cellSize < 4) cellSize = 4;
   const px = cellSize * boardSize;
-  canvas.width  = px;
-  canvas.height = px;
+  canvas.width = px; canvas.height = px;
 
   const mid = Math.floor(boardSize / 2);
-  snake = [
-    {x: mid,     y: mid},
-    {x: mid - 1, y: mid},
-    {x: mid - 2, y: mid}
-  ];
-  dir     = {x: 1, y: 0};
-  nextDir = {x: 1, y: 0};
-  score   = 0;
+  snake = [{x: mid, y: mid}, {x: mid-1, y: mid}, {x: mid-2, y: mid}];
+  dir = {x: 1, y: 0}; nextDir = {x: 1, y: 0};
+  score = 0;
   gameOver = false; win = false; paused = false; running = true;
   particles = []; floatTexts = [];
 
-  tickMs = boardSize <= 8  ? 220
-         : boardSize <= 12 ? 160
-         : boardSize <= 16 ? 120
-         : boardSize <= 20 ? 90
-         : 70;
-
+  tickMs = boardSize <= 8 ? 220 : boardSize <= 12 ? 160 : boardSize <= 16 ? 120 : boardSize <= 20 ? 90 : 70;
   placeClassicFood();
   updateHudClassic();
   overlay.classList.remove('show');
 
   stopAllLoops();
+  running = true;
   loopTimer = setInterval(classicTick, tickMs);
   startRenderLoop();
 }
-
 function placeClassicFood() {
   const free = [];
   for (let x = 0; x < boardSize; x++) {
     for (let y = 0; y < boardSize; y++) {
-      let occupied = false;
-      for (let i = 0; i < snake.length; i++) {
-        if (snake[i].x === x && snake[i].y === y) { occupied = true; break; }
-      }
-      if (!occupied) free.push({x, y});
+      let occ = false;
+      for (let i = 0; i < snake.length; i++) if (snake[i].x === x && snake[i].y === y) { occ = true; break; }
+      if (!occ) free.push({x, y});
     }
   }
   if (free.length === 0) { food = null; return; }
   food = free[Math.floor(Math.random() * free.length)];
 }
-
 function updateHudClassic() {
   hudScore.textContent = score;
-  hudLen.textContent   = snake.length;
+  hudLen.textContent = snake.length;
   if (hudCoinsEl) hudCoinsEl.textContent = save.coins;
 }
-
 function classicTick() {
   if (!running || paused || gameOver || win) return;
   dir = nextDir;
   const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
-
-  if (head.x < 0 || head.x >= boardSize || head.y < 0 || head.y >= boardSize) {
-    return endClassicGame('Ты врезался в стену! 💥');
-  }
+  if (head.x < 0 || head.x >= boardSize || head.y < 0 || head.y >= boardSize) return endClassicGame('Ты врезался в стену! 💥');
   const willEat = food && head.x === food.x && head.y === food.y;
   const bodyToCheck = willEat ? snake : snake.slice(0, snake.length - 1);
   let hitSelf = false;
-  for (let i = 0; i < bodyToCheck.length; i++) {
-    if (bodyToCheck[i].x === head.x && bodyToCheck[i].y === head.y) { hitSelf = true; break; }
-  }
+  for (let i = 0; i < bodyToCheck.length; i++) if (bodyToCheck[i].x === head.x && bodyToCheck[i].y === head.y) { hitSelf = true; break; }
   if (hitSelf) return endClassicGame('Ты врезался в себя! 💥');
-
   snake.unshift(head);
   if (willEat) {
-    score++;
-    save.coins++;
-    persist();
-    const fx = food.x * cellSize + cellSize / 2;
-    const fy = food.y * cellSize + cellSize / 2;
-    spawnEatEffect(fx, fy);
+    score++; save.coins++; persist();
+    spawnEatEffect(food.x * cellSize + cellSize/2, food.y * cellSize + cellSize/2, false);
     Sound.eat();
     placeClassicFood();
-    if (!food) {
-      updateHudClassic();
-      return endClassicGame('Площадка заполнена! Ты выиграл! 🏆', true);
-    }
-  } else {
-    snake.pop();
-  }
+    if (!food) { updateHudClassic(); return endClassicGame('Площадка заполнена! Ты выиграл! 🏆', true); }
+  } else snake.pop();
   updateHudClassic();
 }
-
 function endClassicGame(text, isWin) {
   isWin = !!isWin;
   gameOver = !isWin; win = isWin; running = false;
   if (isWin) Sound.win(); else Sound.lose();
   overlayTitle.textContent = isWin ? '🏆 Победа!' : 'Игра окончена';
-  overlayText.textContent  = text + ' Яблок: ' + score + ' · Монет получено: ' + score;
+  overlayText.textContent = text + ' Яблок: ' + score + ' · Монет получено: ' + score;
   overlay.classList.add('show');
 }
-
 function drawClassic() {
   if (!cellSize || !boardSize) return;
   const px = cellSize * boardSize;
-
-  ctx.fillStyle = settings.bgColor;
-  ctx.fillRect(0, 0, px, px);
-
+  ctx.fillStyle = settings.bgColor; ctx.fillRect(0, 0, px, px);
   ctx.fillStyle = 'rgba(255,255,255,0.04)';
-  for (let x = 0; x < boardSize; x++) {
-    for (let y = 0; y < boardSize; y++) {
-      if ((x + y) % 2 === 0) ctx.fillRect(x * cellSize, y * cellSize, cellSize, cellSize);
-    }
+  for (let x = 0; x < boardSize; x++) for (let y = 0; y < boardSize; y++) {
+    if ((x + y) % 2 === 0) ctx.fillRect(x * cellSize, y * cellSize, cellSize, cellSize);
   }
-
   if (food) drawApple(food.x * cellSize, food.y * cellSize);
-
   for (let i = 0; i < snake.length; i++) {
-    const s = snake[i];
-    const x = s.x * cellSize, y = s.y * cellSize;
+    const s = snake[i], x = s.x * cellSize, y = s.y * cellSize;
     const pad = Math.max(1, cellSize * 0.06);
-    if (i === 0) {
-      ctx.fillStyle = lighten(settings.snakeColor, 25);
-      roundRect(x + pad, y + pad, cellSize - pad*2, cellSize - pad*2, cellSize*0.25);
-      drawEyes(x, y, dir, cellSize);
-      drawAccessory(x, y, cellSize);
-    } else {
-      ctx.fillStyle = settings.snakeColor;
-      roundRect(x + pad, y + pad, cellSize - pad*2, cellSize - pad*2, cellSize*0.2);
-    }
+    ctx.fillStyle = getSnakeColor(i, i === 0);
+    roundRect(x + pad, y + pad, cellSize - pad*2, cellSize - pad*2, cellSize * (i === 0 ? 0.25 : 0.2));
+    if (i === 0) { drawEyes(x, y, dir, cellSize, getEyeColor()); drawAccessory(x, y, cellSize); }
   }
-  drawEffects(cellSize);
+  drawEffectsOnCanvas(cellSize, null);
 }
 
 /* ==========================================================
    РЕЖИМ С БОТАМИ
    ========================================================== */
-const BOT_COLORS = [
-  '#ef4444', '#f97316', '#facc15', '#a3e635', '#22d3ee',
-  '#3b82f6', '#8b5cf6', '#ec4899', '#f43f5e', '#14b8a6',
-  '#84cc16', '#06b6d4', '#d946ef', '#fb7185', '#eab308'
-];
+const BOT_COLORS = ['#ef4444','#f97316','#facc15','#a3e635','#22d3ee','#3b82f6','#8b5cf6','#ec4899','#f43f5e','#14b8a6','#84cc16','#06b6d4','#d946ef','#fb7185','#eab308'];
 const MAX_FOOD = 80;
-const FOOD_LIFETIME = 30000; // мс
-const FOOD_SPAWN_INTERVAL = 350; // мс
-const MAX_BOTS = 12;
-const BOT_RESPAWN_INTERVAL = 4000; // мс
+const FOOD_LIFETIME = 30000;
+const FOOD_SPAWN_INTERVAL = 350;
+const MAX_BOTS = 14;
+const BOT_RESPAWN_INTERVAL = 4000;
+const BOTS_TICK_MS = 130;
+
+/* Ослабленный ИИ (было: 0.35 / 6000 / 9000 / 18 / 0.55 / 1500 / 8000) */
+const BOT_AGGRO_CHANCE     = 0.15;
+const BOT_AGGRO_DURATION   = 5000;
+const BOT_AGGRO_COOLDOWN   = 12000;
+const BOT_AGGRO_RANGE      = 12;
+
+const BOT_BOOST_CHANCE     = 0.25;
+const BOT_BOOST_THINK_MIN  = 2500;
+const BOT_BOOST_JITTER     = 12000;
+
+/* шанс, что бот «ошибётся» и пойдёт случайно */
+const BOT_MISTAKE_CHANCE   = 0.12;
 
 function createSnake(startX, startY, startLen, color, isBot) {
   const body = [];
-  for (let i = 0; i < startLen; i++) {
-    body.push({ x: startX - i, y: startY });
-  }
+  for (let i = 0; i < startLen; i++) body.push({ x: startX - i, y: startY });
   return {
     body: body,
-    dir: { x: 1, y: 0 },
-    nextDir: { x: 1, y: 0 },
-    color: color,
-    isBot: !!isBot,
-    alive: true,
-    kills: 0,
-    eaten: 0,
-    // для ботов — таймер принятия решений
-    decisionTimer: 0
+    dir: { x: 1, y: 0 }, nextDir: { x: 1, y: 0 },
+    color: color, isBot: !!isBot, alive: true,
+    kills: 0, eaten: 0,
+    prevBody: body.map(function(b) { return { x: b.x, y: b.y }; }),
+    aggroUntil: 0, aggroCooldown: 0, target: null,
+    boostUntil: 0, boostCooldownUntil: 0, boostReadySince: 0,
+    eyeColor: '#0a0a0a',
+    bornAt: performance.now(),
+    lifetime: 0
   };
 }
 
 function startBotsGame() {
   showScreen('game');
-  hudClassic.style.display = 'none';
+  hideAllHud();
   hudBots.style.display = 'flex';
-  gameHint.textContent = 'Ешь яблоки, расти, врезайся в других — они умирают, ты получаешь монеты. Не врежься сам!';
+  sandboxPalette.style.display = 'none';
+  gameHint.textContent = 'Управление: стрелки / WASD · Пауза: пробел · Ускорение: Shift или ⚡';
 
-  // настройка канваса: видимая область 14×14 клеток
   const maxSide = Math.min(window.innerWidth - 40, window.innerHeight - 200, 640);
   const viewCell = Math.floor(maxSide / VIEW_CELLS);
   const side = viewCell * VIEW_CELLS;
-  canvas.width  = side;
-  canvas.height = side;
+  canvas.width = side; canvas.height = side;
   cellSize = viewCell;
 
   particles = []; floatTexts = [];
-  gameOver = false; win = false; paused = false; running = true;
-  overlay.classList.remove('show');
+  gameOver = false; win = false; paused = false;
 
-  // игрок в центре мира
-  const cx = Math.floor(BOTS_WORLD / 2);
-  const cy = Math.floor(BOTS_WORLD / 2);
-  const player = createSnake(cx, cy, 5, settings.snakeColor, false);
+  const cx = Math.floor(BOTS_WORLD / 2), cy = Math.floor(BOTS_WORLD / 2);
+  const player = createSnake(cx, cy, 5, getSnakeColor(1, false), false);
+  player.boostUntil = 0;
+  player.boostCooldownUntil = 0;
 
   botsWorld = {
-    player: player,
-    bots: [],
-    foods: [],           // {x, y, spawnedAt, id}
-    foodIdCounter: 0,
-    foodSpawnAcc: 0,
-    botRespawnAcc: 0,
-    camera: { x: cx, y: cy }, // центр обзора в клетках (плавно догоняет)
-    kills: 0,
-    eaten: 0,
-    tickMs: 110,
-    accumulator: 0
+    player: player, bots: [], foods: [],
+    foodIdCounter: 0, foodSpawnAcc: 0, botRespawnAcc: 0,
+    camera: { x: cx, y: cy }, camPrev: { x: cx, y: cy },
+    kills: 0, eaten: 0, lastTick: performance.now()
   };
-
-  // начальные яблоки
   for (let i = 0; i < 40; i++) spawnFood();
-
-  // стартовые боты подальше от игрока
   for (let i = 0; i < MAX_BOTS; i++) spawnBot();
 
+  overlay.classList.remove('show');
   stopAllLoops();
-  startBotsLoop();
+  running = true;
+  loopTimer = setInterval(botsTick, BOTS_TICK_MS);
   startRenderLoop();
+  updateHudBots();
 }
 
 function spawnFood() {
@@ -1207,29 +1621,18 @@ function spawnFood() {
     y = Math.floor(Math.random() * BOTS_WORLD);
     attempts++;
   } while (isOccupied(x, y) && attempts < 30);
-  botsWorld.foods.push({
-    x: x, y: y,
-    spawnedAt: performance.now(),
-    id: botsWorld.foodIdCounter++
-  });
+  botsWorld.foods.push({ x: x, y: y, spawnedAt: performance.now(), id: botsWorld.foodIdCounter++ });
 }
-
 function isOccupied(x, y) {
   if (!botsWorld) return false;
   const all = [botsWorld.player].concat(botsWorld.bots);
   for (let s = 0; s < all.length; s++) {
-    const sn = all[s];
-    if (!sn.alive) continue;
-    for (let i = 0; i < sn.body.length; i++) {
-      if (sn.body[i].x === x && sn.body[i].y === y) return true;
-    }
+    const sn = all[s]; if (!sn.alive) continue;
+    for (let i = 0; i < sn.body.length; i++) if (sn.body[i].x === x && sn.body[i].y === y) return true;
   }
-  for (let i = 0; i < botsWorld.foods.length; i++) {
-    if (botsWorld.foods[i].x === x && botsWorld.foods[i].y === y) return true;
-  }
+  for (let i = 0; i < botsWorld.foods.length; i++) if (botsWorld.foods[i].x === x && botsWorld.foods[i].y === y) return true;
   return false;
 }
-
 function spawnBot() {
   if (!botsWorld) return;
   const px = botsWorld.player.body[0];
@@ -1238,9 +1641,7 @@ function spawnBot() {
     x = 20 + Math.floor(Math.random() * (BOTS_WORLD - 40));
     y = 20 + Math.floor(Math.random() * (BOTS_WORLD - 40));
     attempts++;
-    // не слишком близко к игроку
   } while (attempts < 50 && Math.abs(x - px.x) + Math.abs(y - px.y) < 40);
-
   const color = BOT_COLORS[Math.floor(Math.random() * BOT_COLORS.length)];
   const len = 4 + Math.floor(Math.random() * 4);
   const bot = createSnake(x, y, len, color, true);
@@ -1249,204 +1650,101 @@ function spawnBot() {
   botsWorld.bots.push(bot);
 }
 
-function startBotsLoop() {
-  if (loopTimer) clearInterval(loopTimer);
-  loopTimer = setInterval(botsTick, 110);
-}
-
 function botsTick() {
-  if (!botsWorld || !running || paused || gameOver) return;
-
-  // 1. Спавн еды
-  botsWorld.foodSpawnAcc += 110;
-  if (botsWorld.foodSpawnAcc >= FOOD_SPAWN_INTERVAL) {
-    botsWorld.foodSpawnAcc = 0;
-    spawnFood();
-  }
-
-  // 2. Удаление просроченной еды
-  const now = performance.now();
-  botsWorld.foods = botsWorld.foods.filter(function(f) {
-    return (now - f.spawnedAt) < FOOD_LIFETIME;
+  if (!botsWorld) return;
+  if (!running || paused || gameOver) return;
+  botsWorld.lastTick = performance.now();
+  const all = [botsWorld.player].concat(botsWorld.bots);
+  all.forEach(function(s) {
+    if (!s.alive) return;
+    s.prevBody = s.body.map(function(b) { return { x: b.x, y: b.y }; });
   });
-
-  // 3. Респавн ботов
-  botsWorld.botRespawnAcc += 110;
+  botsWorld.camPrev.x = botsWorld.camera.x;
+  botsWorld.camPrev.y = botsWorld.camera.y;
+  botsWorld.foodSpawnAcc += BOTS_TICK_MS;
+  if (botsWorld.foodSpawnAcc >= FOOD_SPAWN_INTERVAL) { botsWorld.foodSpawnAcc = 0; spawnFood(); }
+  const now = performance.now();
+  botsWorld.foods = botsWorld.foods.filter(function(f) { return (now - f.spawnedAt) < FOOD_LIFETIME; });
+  botsWorld.botRespawnAcc += BOTS_TICK_MS;
   if (botsWorld.botRespawnAcc >= BOT_RESPAWN_INTERVAL) {
     botsWorld.botRespawnAcc = 0;
     const aliveBots = botsWorld.bots.filter(function(b) { return b.alive; }).length;
     if (aliveBots < MAX_BOTS) spawnBot();
   }
-
-  // 4. Ходы всех змеек
-  const allSnakes = [botsWorld.player].concat(botsWorld.bots);
-
-  // 4a. Сначала ИИ ботов
   botsWorld.bots.forEach(function(bot) {
-    if (bot.alive) botDecide(bot);
+    if (!bot.alive) return;
+    botDecide(bot);
+    botTryBoost(bot, now);
   });
-
-  // 4b. Применяем направления
-  allSnakes.forEach(function(s) {
+  all.forEach(function(s) { if (s.alive) s.dir = s.nextDir; });
+  const extraSteppers = [];
+  all.forEach(function(s) {
     if (!s.alive) return;
-    s.dir = s.nextDir;
+    if (now < s.boostUntil && Math.random() < (BOOST_FACTOR - 1)) extraSteppers.push(s);
   });
+  performStep(all, now);
+  performStep(extraSteppers, now);
+  const head = botsWorld.player.body[0];
+  botsWorld.camera.x += (head.x - botsWorld.camera.x) * 0.18;
+  botsWorld.camera.y += (head.y - botsWorld.camera.y) * 0.18;
+  updateHudBots();
+}
 
-  // 4c. Считаем новые головы
-  const newHeads = allSnakes.map(function(s) {
-    if (!s.alive) return null;
-    return { x: s.body[0].x + s.dir.x, y: s.body[0].y + s.dir.y };
-  });
-
-  // 4d. Проверка стен
-  for (let i = 0; i < allSnakes.length; i++) {
-    const s = allSnakes[i];
-    if (!s.alive) continue;
+function performStep(snakes, now) {
+  const movers = snakes.filter(function(s) { return s.alive; });
+  if (movers.length === 0) return;
+  const newHeads = movers.map(function(s) { return { x: s.body[0].x + s.dir.x, y: s.body[0].y + s.dir.y }; });
+  for (let i = 0; i < movers.length; i++) {
+    const s = movers[i]; if (!s.alive) continue;
     const h = newHeads[i];
-    if (h.x < 0 || h.x >= BOTS_WORLD || h.y < 0 || h.y >= BOTS_WORLD) {
-      killSnake(s, i === 0 ? 'wall' : null, null);
-    }
+    if (h.x < 0 || h.x >= BOTS_WORLD || h.y < 0 || h.y >= BOTS_WORLD) killSnake(s, null);
   }
-
-  // 4e. Проверка столкновений со змеями (голова в тело)
-  // Сначала соберём "карту занятости" телами (без хвоста, который уйдёт)
-  for (let i = 0; i < allSnakes.length; i++) {
-    const s = allSnakes[i];
-    if (!s.alive) continue;
+  const allAlive = [botsWorld.player].concat(botsWorld.bots).filter(function(s) { return s.alive; });
+  for (let i = 0; i < movers.length; i++) {
+    const s = movers[i]; if (!s.alive) continue;
     const h = newHeads[i];
-    // проверяем все тела
-    for (let j = 0; j < allSnakes.length; j++) {
-      const o = allSnakes[j];
-      if (!o.alive) continue;
-      // хвост, который уйдёт в этом ходу, если змея не ест
+    for (let j = 0; j < allAlive.length; j++) {
+      const o = allAlive[j]; if (!o.alive) continue;
       const willEat = botsWorld.foods.some(function(f) { return f.x === h.x && f.y === h.y; });
-      const bodyToCheck = (j === i && !willEat) ? o.body.slice(0, -1) : o.body;
+      const bodyToCheck = (o === s && !willEat) ? o.body.slice(0, -1) : o.body;
       for (let k = 0; k < bodyToCheck.length; k++) {
-        if (bodyToCheck[k].x === h.x && bodyToCheck[k].y === h.y) {
-          if (i === j) {
-            // врезался в себя
-            killSnake(s, 'self', null);
-          } else {
-            // врезался в чужое тело — умирает тот, кто врезался
-            killSnake(s, 'collision', o);
-          }
-          break;
-        }
+        if (bodyToCheck[k].x === h.x && bodyToCheck[k].y === h.y) { killSnake(s, o); break; }
       }
       if (!s.alive) break;
     }
   }
-
-  // 4f. Продвижение живых
-  for (let i = 0; i < allSnakes.length; i++) {
-    const s = allSnakes[i];
-    if (!s.alive) continue;
+  for (let i = 0; i < movers.length; i++) {
+    const s = movers[i]; if (!s.alive) continue;
     const h = newHeads[i];
     const eatIdx = botsWorld.foods.findIndex(function(f) { return f.x === h.x && f.y === h.y; });
-
     s.body.unshift(h);
     if (eatIdx >= 0) {
-      botsWorld.foods.splice(eatIdx, 1);
-      s.eaten++;
-      if (i === 0) {
-        botsWorld.eaten++;
-        // без монет за яблоки в этом режиме
-        const fx = h.x * cellSize + cellSize / 2 - 0; // эффект в мировых коордах рисуется отдельно
-        // эффект поедания (мировые координаты)
-        spawnEatEffectInWorld(h.x, h.y);
-        Sound.eat();
-      }
-    } else {
-      s.body.pop();
-    }
+      botsWorld.foods.splice(eatIdx, 1); s.eaten++;
+      if (!s.isBot) { botsWorld.eaten++; spawnEatEffect(h.x, h.y, true); Sound.eat(); }
+    } else s.body.pop();
   }
-
-  // 5. Обновляем HUD
-  updateHudBots();
-
-  // 6. Камера плавно следует
-  const head = botsWorld.player.body[0];
-  botsWorld.camera.x += (head.x - botsWorld.camera.x) * 0.15;
-  botsWorld.camera.y += (head.y - botsWorld.camera.y) * 0.15;
 }
 
-function spawnEatEffectInWorld(wx, wy) {
-  // эффект будет отрисован в drawBots с учётом камеры.
-  // Для простоты добавим частицы в экранных координатах при отрисовке.
-  // Здесь просто добавляем "виртуальные" частицы с мировыми координатами.
-  const n = 10;
-  for (let i = 0; i < n; i++) {
-    const a = (Math.PI * 2 * i) / n + Math.random() * 0.5;
-    const speed = 0.4 + Math.random() * 0.6;
-    particles.push({
-      x: wx, y: wy,          // МИРОВЫЕ координаты
-      vx: Math.cos(a) * speed, vy: Math.sin(a) * speed,
-      life: 0, maxLife: 30,
-      color: Math.random() < 0.5 ? '#ef4444' : '#fbbf24',
-      size: 0.2 + Math.random() * 0.4,
-      worldSpace: true
-    });
-  }
-  floatTexts.push({
-    x: wx, y: wy, vy: -0.15, life: 0, maxLife: 50,
-    text: '+1', color: '#fbbf24',
-    worldSpace: true
-  });
-}
-
-function killSnake(s, reason, killer) {
+function killSnake(s, killer) {
   if (!s.alive) return;
   s.alive = false;
-
-  const hx = s.body[0].x;
-  const hy = s.body[0].y;
-
+  const hx = s.body[0].x, hy = s.body[0].y;
   if (s.isBot) {
-    // если убил игрок — начисляем
-    if (killer && !killer.isBot) {
-      // killer — это тот, в кого врезались. Монеты получает он.
-      // Проверим: если игрок — это тот, в чьё тело врезался бот, то killer.isBot === false
-      save.coins += 4;
-      botsWorld.kills++;
-      persist();
-      spawnKillEffectInWorld(hx, hy);
+    if (killer && !killer.isBot && killer.alive) {
+      save.coins += 4; botsWorld.kills++; persist();
+      spawnKillEffect(hx, hy, true);
       Sound.kill();
       showToast('💀 Убийство! +4 монеты');
     }
-  } else {
-    // умер игрок
-    endBotsGame('Ты погиб! 💀');
-  }
+  } else endBotsGame('Ты погиб! 💀');
 }
-
-function spawnKillEffectInWorld(wx, wy) {
-  for (let i = 0; i < 20; i++) {
-    const a = Math.random() * Math.PI * 2;
-    const speed = 0.4 + Math.random() * 0.8;
-    particles.push({
-      x: wx, y: wy,
-      vx: Math.cos(a) * speed, vy: Math.sin(a) * speed,
-      life: 0, maxLife: 40,
-      color: Math.random() < 0.5 ? '#fbbf24' : '#f87171',
-      size: 0.2 + Math.random() * 0.4,
-      worldSpace: true
-    });
-  }
-  floatTexts.push({
-    x: wx, y: wy, vy: -0.2, life: 0, maxLife: 60,
-    text: '+4 💰', color: '#fbbf24', worldSpace: true
-  });
-}
-
 function endBotsGame(text) {
-  gameOver = true;
-  running = false;
+  gameOver = true; running = false;
   Sound.lose();
   overlayTitle.textContent = '💀 Игра окончена';
-  overlayText.textContent  = text + ' Убийств: ' + botsWorld.kills + ' · Монет получено за убийства: ' + (botsWorld.kills * 4);
+  overlayText.textContent = text + ' Убийств: ' + botsWorld.kills + ' · Монет за убийства: ' + (botsWorld.kills * 4);
   overlay.classList.add('show');
 }
-
 function updateHudBots() {
   if (!botsWorld) return;
   hudBScore.textContent = botsWorld.player.eaten;
@@ -1455,104 +1753,171 @@ function updateHudBots() {
   if (hudBCoins) hudBCoins.textContent = save.coins;
 }
 
-/* ---------- ИИ ботов ---------- */
 function botDecide(bot) {
+  const now = performance.now();
   const head = bot.body[0];
+  const all = [botsWorld.player].concat(botsWorld.bots);
 
-  // Ищем ближайшее яблоко в радиусе
-  let nearestFood = null;
-  let bestDist = Infinity;
-  for (let i = 0; i < botsWorld.foods.length; i++) {
-    const f = botsWorld.foods[i];
-    const d = Math.abs(f.x - head.x) + Math.abs(f.y - head.y);
-    if (d < bestDist) { bestDist = d; nearestFood = f; }
+  // случайная ошибка — бот идёт «куда попало»
+  if (Math.random() < BOT_MISTAKE_CHANCE) {
+    const dirs = [{x:1,y:0},{x:-1,y:0},{x:0,y:1},{x:0,y:-1}];
+    const cand = dirs.filter(function(d) {
+      if (d.x === -bot.dir.x && d.y === -bot.dir.y) return false;
+      const nx = head.x + d.x, ny = head.y + d.y;
+      return nx >= 0 && nx < BOTS_WORLD && ny >= 0 && ny < BOTS_WORLD;
+    });
+    if (cand.length) {
+      const pick = cand[Math.floor(Math.random() * cand.length)];
+      bot.nextDir = pick;
+      return;
+    }
   }
 
-  const dirs = [
-    { x: 1, y: 0 }, { x: -1, y: 0 }, { x: 0, y: 1 }, { x: 0, y: -1 }
-  ];
-
-  // Оценка каждого направления
-  let bestDir = null;
-  let bestScore = -Infinity;
-
+  if (now > bot.aggroUntil) {
+    if (bot.target) { bot.target = null; bot.aggroCooldown = now + BOT_AGGRO_COOLDOWN; }
+  }
+  let victim = null, victimDist = Infinity;
+  if (now > bot.aggroCooldown && now > bot.aggroUntil) {
+    for (let s = 0; s < all.length; s++) {
+      const sn = all[s];
+      if (!sn.alive || sn === bot) continue;
+      if (sn.body.length > bot.body.length + 3) continue;
+      const h = sn.body[0];
+      const d = Math.abs(h.x - head.x) + Math.abs(h.y - head.y);
+      if (d > BOT_AGGRO_RANGE) continue;
+      const weighted = sn.isBot ? d * 1.3 : d;
+      if (weighted < victimDist) { victimDist = weighted; victim = sn; }
+    }
+    if (victim && Math.random() < BOT_AGGRO_CHANCE) {
+      bot.target = victim;
+      bot.aggroUntil = now + BOT_AGGRO_DURATION;
+    } else bot.aggroCooldown = now + BOT_AGGRO_COOLDOWN * 0.5;
+  }
+  const hunting = bot.target && bot.target.alive && now < bot.aggroUntil;
+  const dirs = [{x:1,y:0},{x:-1,y:0},{x:0,y:1},{x:0,y:-1}];
+  let bestDir = null, bestScore = -Infinity;
+  let nearestFood = null, foodDist = Infinity;
+  if (!hunting) {
+    for (let i = 0; i < botsWorld.foods.length; i++) {
+      const f = botsWorld.foods[i];
+      const d = Math.abs(f.x - head.x) + Math.abs(f.y - head.y);
+      if (d < foodDist) { foodDist = d; nearestFood = f; }
+    }
+  }
+  const targetHead = hunting ? bot.target.body[0] : null;
   for (let i = 0; i < dirs.length; i++) {
     const d = dirs[i];
-    // нельзя разворачиваться на 180
     if (d.x === -bot.dir.x && d.y === -bot.dir.y) continue;
-
-    const nx = head.x + d.x;
-    const ny = head.y + d.y;
-
-    // стена = очень плохо
+    const nx = head.x + d.x, ny = head.y + d.y;
     if (nx < 0 || nx >= BOTS_WORLD || ny < 0 || ny >= BOTS_WORLD) continue;
-
     let score = 0;
-
-    // притяжение к еде
-    if (nearestFood) {
+    if (hunting) {
+      const dHead = Math.abs(targetHead.x - nx) + Math.abs(targetHead.y - ny);
+      const curHeadDist = Math.abs(targetHead.x - head.x) + Math.abs(targetHead.y - head.y);
+      score += (curHeadDist - dHead) * 6;
+      const vx = bot.target.dir.x, vy = bot.target.dir.y;
+      const frontX = targetHead.x + vx, frontY = targetHead.y + vy;
+      const dFront = Math.abs(frontX - nx) + Math.abs(frontY - ny);
+      score += Math.max(0, 8 - dFront) * 4;
+    } else if (nearestFood) {
       const curDist = Math.abs(nearestFood.x - head.x) + Math.abs(nearestFood.y - head.y);
       const newDist = Math.abs(nearestFood.x - nx) + Math.abs(nearestFood.y - ny);
       score += (curDist - newDist) * 8;
     }
-
-    // избегание тел (своих и чужих)
-    const all = [botsWorld.player].concat(botsWorld.bots);
+    // ослабленное избегание опасности (было 50/5, стало 25/2)
     let danger = 0;
     for (let s = 0; s < all.length; s++) {
-      const sn = all[s];
-      if (!sn.alive) continue;
+      const sn = all[s]; if (!sn.alive) continue;
+      const isTarget = hunting && sn === bot.target;
       for (let k = 0; k < sn.body.length; k++) {
         const b = sn.body[k];
         const dd = Math.abs(b.x - nx) + Math.abs(b.y - ny);
         if (dd === 0) danger += 1000;
-        else if (dd === 1) danger += 50;
-        else if (dd === 2) danger += 5;
+        else if (dd === 1) danger += (isTarget && hunting) ? 10 : 25;
+        else if (dd === 2) danger += 2;
       }
     }
+    if (nx < 2 || ny < 2 || nx > BOTS_WORLD - 3 || ny > BOTS_WORLD - 3) danger += 4;
     score -= danger;
-
-    // лёгкий случайный шум, чтобы боты не были идеальными
-    score += (Math.random() - 0.5) * 6;
-
-    // предпочтение текущего направления (меньше дёрганья)
+    score += (Math.random() - 0.5) * 10;
     if (d.x === bot.dir.x && d.y === bot.dir.y) score += 1;
-
     if (score > bestScore) { bestScore = score; bestDir = d; }
   }
-
   if (bestDir) bot.nextDir = bestDir;
-  // иначе оставляем текущее направление (может умереть, это ок — «легко умереть»)
 }
 
-/* ---------- Отрисовка режима ботов ---------- */
+function botTryBoost(bot, now) {
+  if (!bot.alive) return;
+  if (now < bot.boostUntil) return;
+  if (now < bot.boostCooldownUntil) { bot.boostReadySince = 0; return; }
+  if (!bot.boostReadySince) bot.boostReadySince = now;
+  if (now - bot.boostReadySince < BOT_BOOST_THINK_MIN) return;
+  const head = bot.body[0];
+  const all = [botsWorld.player].concat(botsWorld.bots);
+  let immediateDanger = 0;
+  for (let s = 0; s < all.length; s++) {
+    const sn = all[s]; if (!sn.alive) continue;
+    if (sn === bot) continue;
+    for (let k = 0; k < sn.body.length; k++) {
+      const b = sn.body[k];
+      const dd = Math.abs(b.x - head.x) + Math.abs(b.y - head.y);
+      if (dd === 1) immediateDanger += 2;
+      else if (dd === 2) immediateDanger += 1;
+    }
+  }
+  if (immediateDanger >= 2) return;
+  let wantBoost = false;
+  let nearestFoodDist = Infinity;
+  for (let i = 0; i < botsWorld.foods.length; i++) {
+    const f = botsWorld.foods[i];
+    const d = Math.abs(f.x - head.x) + Math.abs(f.y - head.y);
+    if (d < nearestFoodDist) nearestFoodDist = d;
+  }
+  if (nearestFoodDist > 4 && bot.body.length < 15) wantBoost = true;
+  if (bot.target && bot.target.alive && now < bot.aggroUntil) {
+    const tHead = bot.target.body[0];
+    const d = Math.abs(tHead.x - head.x) + Math.abs(tHead.y - head.y);
+    if (d <= 10) wantBoost = true;
+  }
+  if (immediateDanger >= 1 && bot.body.length < 10) wantBoost = true;
+  if (!wantBoost) return;
+  if (Math.random() > BOT_BOOST_CHANCE) return;
+  bot.boostUntil = now + BOOST_DURATION;
+  bot.boostCooldownUntil = now + BOOST_COOLDOWN + Math.floor(Math.random() * BOT_BOOST_JITTER);
+  bot.boostReadySince = 0;
+}
+
 function drawBots() {
   if (!botsWorld || !cellSize) return;
-
   const W = canvas.width, H = canvas.height;
-  const camX = botsWorld.camera.x;
-  const camY = botsWorld.camera.y;
+  const now = performance.now();
+  const elapsed = now - botsWorld.lastTick;
+  let frac = elapsed / BOTS_TICK_MS;
+  if (frac > 1) frac = 1;
+  if (frac < 0) frac = 0;
+  if (!running || paused || gameOver) frac = 1;
+  const camX = botsWorld.camPrev.x + (botsWorld.camera.x - botsWorld.camPrev.x) * frac;
+  const camY = botsWorld.camPrev.y + (botsWorld.camera.y - botsWorld.camPrev.y) * frac;
   const half = VIEW_CELLS / 2;
-
-  // камера в пикселях: центр экрана = camX, camY
   function worldToScreen(wx, wy) {
-    return {
-      x: (wx - camX) * cellSize + W / 2,
-      y: (wy - camY) * cellSize + H / 2
-    };
+    return { x: (wx - camX) * cellSize + W / 2, y: (wy - camY) * cellSize + H / 2 };
   }
-
-  // фон
-  ctx.fillStyle = settings.bgColor;
-  ctx.fillRect(0, 0, W, H);
-
-  // сетка (видимая область)
+  ctx.fillStyle = settings.bgColor; ctx.fillRect(0, 0, W, H);
   const left   = Math.floor(camX - half) - 1;
   const top    = Math.floor(camY - half) - 1;
   const right  = Math.ceil(camX + half) + 1;
   const bottom = Math.ceil(camY + half) + 1;
-
-  ctx.fillStyle = 'rgba(255,255,255,0.035)';
+  ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+  ctx.lineWidth = 1;
+  for (let x = left; x <= right + 1; x++) {
+    const s = worldToScreen(x, 0);
+    ctx.beginPath(); ctx.moveTo(s.x, 0); ctx.lineTo(s.x, H); ctx.stroke();
+  }
+  for (let y = top; y <= bottom + 1; y++) {
+    const s = worldToScreen(0, y);
+    ctx.beginPath(); ctx.moveTo(0, s.y); ctx.lineTo(W, s.y); ctx.stroke();
+  }
+  ctx.fillStyle = 'rgba(255,255,255,0.03)';
   for (let x = left; x <= right; x++) {
     for (let y = top; y <= bottom; y++) {
       if ((x + y) % 2 === 0) {
@@ -1561,243 +1926,1131 @@ function drawBots() {
       }
     }
   }
-
-  // границы мира
-  ctx.strokeStyle = 'rgba(239,68,68,0.6)';
+  ctx.strokeStyle = 'rgba(239,68,68,0.7)';
   ctx.lineWidth = 3;
   const tl = worldToScreen(0, 0);
   const br = worldToScreen(BOTS_WORLD, BOTS_WORLD);
   ctx.strokeRect(tl.x, tl.y, br.x - tl.x, br.y - tl.y);
-
-  // яблоки
-  const now = performance.now();
   botsWorld.foods.forEach(function(f) {
-    // проверим, в кадре ли
     if (f.x < left - 2 || f.x > right + 2 || f.y < top - 2 || f.y > bottom + 2) return;
     const s = worldToScreen(f.x, f.y);
     const age = now - f.spawnedAt;
     const ttl = 1 - age / FOOD_LIFETIME;
-    // мигание в конце жизни
     const blink = ttl < 0.15 && Math.floor(now / 150) % 2 === 0;
     if (blink) return;
-    drawAppleAt(s.x, s.y, cellSize);
+    const pulse = 1 + Math.sin(now / 200 + f.id) * 0.08;
+    drawAppleAtPulse(s.x, s.y, cellSize, pulse);
   });
-
-  // все змейки
   const all = [botsWorld.player].concat(botsWorld.bots);
   all.forEach(function(s) {
     if (!s.alive) return;
-    // рисуем тело
+    const isBoosting = now < s.boostUntil;
     for (let i = s.body.length - 1; i >= 0; i--) {
-      const b = s.body[i];
-      if (b.x < left - 2 || b.x > right + 2 || b.y < top - 2 || b.y > bottom + 2) continue;
-      const sc = worldToScreen(b.x, b.y);
+      const cur = s.body[i];
+      const prev = s.prevBody[i] || cur;
+      const ix = prev.x + (cur.x - prev.x) * frac;
+      const iy = prev.y + (cur.y - prev.y) * frac;
+      if (ix < left - 2 || ix > right + 2 || iy < top - 2 || iy > bottom + 2) continue;
+      const sc = worldToScreen(ix, iy);
       const pad = Math.max(1, cellSize * 0.06);
       if (i === 0) {
-        ctx.fillStyle = lighten(s.color, 25);
-        roundRect(sc.x + pad, sc.y + pad, cellSize - pad*2, cellSize - pad*2, cellSize*0.25);
-        drawEyes(sc.x, sc.y, s.dir, cellSize);
-        // аксессуар — только для игрока
+        if (isBoosting) {
+          ctx.save(); ctx.shadowColor = '#22d3ee'; ctx.shadowBlur = 18;
+          ctx.fillStyle = s.isBot ? lighten(s.color, 25) : getSnakeColor(0, true);
+          roundRect(sc.x + pad, sc.y + pad, cellSize - pad*2, cellSize - pad*2, cellSize*0.25);
+          ctx.restore();
+        } else {
+          ctx.fillStyle = s.isBot ? lighten(s.color, 25) : getSnakeColor(0, true);
+          roundRect(sc.x + pad, sc.y + pad, cellSize - pad*2, cellSize - pad*2, cellSize*0.25);
+        }
+        drawEyes(sc.x, sc.y, s.dir, cellSize, s.isBot ? '#0a0a0a' : getEyeColor());
         if (!s.isBot) drawAccessory(sc.x, sc.y, cellSize);
       } else {
-        ctx.fillStyle = s.color;
+        ctx.fillStyle = s.isBot ? s.color : getSnakeColor(i, false);
         roundRect(sc.x + pad, sc.y + pad, cellSize - pad*2, cellSize - pad*2, cellSize*0.2);
       }
     }
-    // ник над ботом? нет, пропустим
   });
-
-  // эффекты — рисуем только «мировые», конвертируя координаты
-  particles.forEach(function(p) {
-    const a = 1 - p.life / p.maxLife;
-    let sx, sy, size;
-    if (p.worldSpace) {
-      const s = worldToScreen(p.x, p.y);
-      sx = s.x; sy = s.y; size = p.size * cellSize * 2;
-    } else {
-      sx = p.x; sy = p.y; size = p.size;
-    }
-    if (p.ring) {
-      const r = p.ringRadius || 10;
-      ctx.beginPath();
-      ctx.arc(sx, sy, r, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(255,255,255,' + (a * 0.8) + ')';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-    } else {
-      ctx.globalAlpha = a;
-      ctx.fillStyle = p.color;
-      ctx.beginPath();
-      ctx.arc(sx, sy, size * a, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.globalAlpha = 1;
-    }
-  });
-
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  floatTexts.forEach(function(t) {
-    const a = 1 - t.life / t.maxLife;
-    let sx, sy;
-    if (t.worldSpace) {
-      const s = worldToScreen(t.x, t.y);
-      sx = s.x; sy = s.y;
-    } else {
-      sx = t.x; sy = t.y;
-    }
-    ctx.globalAlpha = a;
-    ctx.fillStyle = t.color;
-    ctx.font = 'bold ' + Math.max(12, cellSize * 0.8) + 'px sans-serif';
-    ctx.fillText(t.text, sx, sy);
-    ctx.globalAlpha = 1;
-  });
-
-  // мини-карта в правом верхнем углу
+  drawEffectsOnCanvas(cellSize, worldToScreen);
   drawMinimap();
 }
 
-function drawMinimap() {
-  const size = 110;
-  const pad = 10;
-  const x = canvas.width - size - pad;
-  const y = pad;
-  const scale = size / BOTS_WORLD;
+function drawAppleAtPulse(x, y, cs, pulse) {
+  const pad = cs * 0.18;
+  const cx = x + cs / 2, cy = y + cs / 2;
+  const r = (cs / 2 - pad) * (pulse || 1);
+  ctx.fillStyle = '#ef4444';
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.45)';
+  ctx.beginPath(); ctx.arc(cx - r*0.3, cy - r*0.3, r*0.28, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#22c55e';
+  ctx.beginPath(); ctx.ellipse(cx + r*0.25, cy - r*0.85, r*0.35, r*0.18, -0.6, 0, Math.PI * 2); ctx.fill();
+}
 
+function drawMinimap() {
+  const size = 110, pad = 10;
+  const x = canvas.width - size - pad, y = pad;
+  const scale = size / BOTS_WORLD;
   ctx.fillStyle = 'rgba(0,0,0,0.55)';
   ctx.fillRect(x, y, size, size);
   ctx.strokeStyle = 'rgba(255,255,255,0.3)';
   ctx.lineWidth = 1;
   ctx.strokeRect(x, y, size, size);
-
-  // яблоки
   ctx.fillStyle = 'rgba(239,68,68,0.7)';
-  botsWorld.foods.forEach(function(f) {
-    ctx.fillRect(x + f.x * scale, y + f.y * scale, 1.5, 1.5);
-  });
-
-  // боты
+  botsWorld.foods.forEach(function(f) { ctx.fillRect(x + f.x * scale, y + f.y * scale, 1.5, 1.5); });
   botsWorld.bots.forEach(function(b) {
     if (!b.alive) return;
     ctx.fillStyle = b.color;
     const h = b.body[0];
     ctx.fillRect(x + h.x * scale - 1, y + h.y * scale - 1, 3, 3);
   });
-
-  // игрок
   const ph = botsWorld.player.body[0];
   ctx.fillStyle = '#fff';
-  ctx.beginPath();
-  ctx.arc(x + ph.x * scale, y + ph.y * scale, 3.5, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = '#4ade80';
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
+  ctx.beginPath(); ctx.arc(x + ph.x * scale, y + ph.y * scale, 3.5, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 1.5; ctx.stroke();
 }
 
 /* ==========================================================
-   ОБЩИЕ ФУНКЦИИ РИСОВАНИЯ
+   РЕЖИМ «СЕРПЕНТАРИЙ» (песочница) — как было, ИИ ослаблен
    ========================================================== */
-function drawApple(x, y) { drawAppleAt(x, y, cellSize); }
+const SERP_TICK_MS = 130;
+let serpTool = null;
+const serpAuto = {
+  apples: { enabled: false, max: 20, intervalSec: 3, lifetimeSec: 0, acc: 0 },
+  snakes: { enabled: false, max: 4, intervalSec: 8, lifetimeSec: 0, acc: 0 }
+};
+const SERP_MISTAKE_CHANCE = 0.10;
 
-function drawAppleAt(x, y, cs) {
-  const pad = cs * 0.18;
-  const cx = x + cs / 2;
-  const cy = y + cs / 2;
-  const r  = cs / 2 - pad;
-  ctx.fillStyle = '#ef4444';
-  ctx.beginPath();
-  ctx.arc(cx, cy, r, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = 'rgba(255,255,255,0.45)';
-  ctx.beginPath();
-  ctx.arc(cx - r*0.3, cy - r*0.3, r*0.28, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = '#22c55e';
-  ctx.beginPath();
-  ctx.ellipse(cx + r*0.25, cy - r*0.85, r*0.35, r*0.18, -0.6, 0, Math.PI * 2);
-  ctx.fill();
+function startSerpGame() {
+  showScreen('game');
+  hideAllHud();
+  hudSerp.style.display = 'flex';
+  sandboxPalette.style.display = 'flex';
+  sandboxPalette.classList.remove('collapsed');
+  gameHint.textContent = 'Песочница: камера видит всю карту 32×32 · Инструменты и автоспавн — в палитре внизу';
+
+  relayoutSerpCanvas();
+
+  particles = []; floatTexts = [];
+  gameOver = false; win = false; paused = false;
+
+  serp = {
+    snakes: [], foods: [], foodsId: 0, deaths: 0,
+    camera: { x: SERP_WORLD / 2, y: SERP_WORLD / 2 },
+    camPrev: { x: SERP_WORLD / 2, y: SERP_WORLD / 2 },
+    lastTick: performance.now()
+  };
+
+  serpTool = null;
+  updateSerpPaletteSelection();
+  updateSpawnOptionsVisibility();
+  spawnMode = 'random';
+  spawnModeRandom.classList.add('active');
+  spawnModeCustom.classList.remove('active');
+  customSpawnPanel.classList.remove('show');
+  syncAutoUI();
+
+  overlay.classList.remove('show');
+  stopAllLoops();
+  running = true;
+  loopTimer = setInterval(serpTick, SERP_TICK_MS);
+  startRenderLoop();
+  updateHudSerp();
 }
 
-function drawEyes(x, y, d, cs) {
-  const ex = cs * 0.3;
-  const ey = cs * 0.3;
-  const r  = Math.max(1.2, cs * 0.08);
+function relayoutSerpCanvas() {
+  if (currentMode !== 'serp') return;
+  const hudH = hudSerp.offsetHeight || 30;
+  const hintH = gameHint.offsetHeight || 20;
+  const paletteH = sandboxPalette.classList.contains('collapsed') ? 34 : Math.min(sandboxPalette.offsetHeight || 280, Math.round(window.innerHeight * 0.6));
+  const availW = window.innerWidth - 40;
+  const availH = window.innerHeight - hudH - hintH - paletteH - 60;
+  const maxSide = Math.max(200, Math.min(availW, availH));
+  const viewCell = Math.max(6, Math.floor(maxSide / SERP_VIEW));
+  const side = viewCell * SERP_VIEW;
+  canvas.width = side;
+  canvas.height = side;
+  cellSize = viewCell;
+}
+
+function serpSpawnSnake(x, y, color, eyeColor, length, lifetimeSec) {
+  if (!serp) return;
+  for (let i = 0; i < serp.snakes.length; i++) {
+    const s = serp.snakes[i];
+    for (let k = 0; k < s.body.length; k++) {
+      if (s.body[k].x === x && s.body[k].y === y) return;
+    }
+  }
+  if (x < 0 || y < 0 || x >= SERP_WORLD || y >= SERP_WORLD) return;
+
+  if (!color) color = BOT_COLORS[Math.floor(Math.random() * BOT_COLORS.length)];
+  if (!eyeColor) eyeColor = '#0a0a0a';
+  if (!length) length = 3 + Math.floor(Math.random() * 3);
+  length = Math.max(2, Math.min(12, length));
+
+  const sn = createSnake(x, y, length, color, true);
+  sn.eyeColor = eyeColor;
+  sn.bornAt = performance.now();
+  sn.lifetime = (lifetimeSec || 0) * 1000;
+
+  const dirs = [{x:1,y:0},{x:-1,y:0},{x:0,y:1},{x:0,y:-1}];
+  const d = dirs[Math.floor(Math.random() * 4)];
+  sn.dir = d; sn.nextDir = { x: d.x, y: d.y };
+  sn.body = [];
+  for (let i = 0; i < length; i++) {
+    let bx = x - d.x * i, by = y - d.y * i;
+    if (bx < 0 || bx >= SERP_WORLD || by < 0 || by >= SERP_WORLD) { bx = x; by = y; }
+    sn.body.push({ x: bx, y: by });
+  }
+  sn.prevBody = sn.body.map(function(b) { return { x: b.x, y: b.y }; });
+  serp.snakes.push(sn);
+}
+
+function serpAddApple(x, y, lifetimeSec) {
+  if (!serp) return;
+  if (x < 0 || y < 0 || x >= SERP_WORLD || y >= SERP_WORLD) return;
+  for (let i = 0; i < serp.foods.length; i++) {
+    if (serp.foods[i].x === x && serp.foods[i].y === y) return;
+  }
+  serp.foods.push({
+    x: x, y: y, id: serp.foodsId++,
+    bornAt: performance.now(),
+    lifetime: (lifetimeSec || 0) * 1000
+  });
+}
+
+function serpFindFreeCell() {
+  if (!serp) return null;
+  for (let attempt = 0; attempt < 100; attempt++) {
+    const x = Math.floor(Math.random() * SERP_WORLD);
+    const y = Math.floor(Math.random() * SERP_WORLD);
+    let busy = false;
+    for (let i = 0; i < serp.snakes.length; i++) {
+      const s = serp.snakes[i];
+      for (let k = 0; k < s.body.length; k++) {
+        if (s.body[k].x === x && s.body[k].y === y) { busy = true; break; }
+      }
+      if (busy) break;
+    }
+    if (busy) continue;
+    for (let i = 0; i < serp.foods.length; i++) {
+      if (serp.foods[i].x === x && serp.foods[i].y === y) { busy = true; break; }
+    }
+    if (!busy) return { x: x, y: y };
+  }
+  return null;
+}
+
+function serpTick() {
+  if (!serp || !running || paused || gameOver) return;
+  serp.lastTick = performance.now();
+  serp.camPrev.x = serp.camera.x;
+  serp.camPrev.y = serp.camera.y;
+  const now = performance.now();
+
+  serp.foods = serp.foods.filter(function(f) {
+    if (!f.lifetime) return true;
+    return (now - f.bornAt) < f.lifetime;
+  });
+  serp.snakes = serp.snakes.filter(function(s) {
+    if (!s.alive) return false;
+    if (!s.lifetime) return true;
+    if ((now - s.bornAt) >= s.lifetime) { s.alive = false; return false; }
+    return true;
+  });
+
+  if (serpAuto.apples.enabled) {
+    serpAuto.apples.acc += SERP_TICK_MS;
+    const intervalMs = serpAuto.apples.intervalSec * 1000;
+    if (intervalMs > 0 && serpAuto.apples.acc >= intervalMs) {
+      serpAuto.apples.acc = 0;
+      if (serp.foods.length < serpAuto.apples.max) {
+        const cell = serpFindFreeCell();
+        if (cell) serpAddApple(cell.x, cell.y, serpAuto.apples.lifetimeSec);
+      }
+    }
+  } else serpAuto.apples.acc = 0;
+
+  if (serpAuto.snakes.enabled) {
+    serpAuto.snakes.acc += SERP_TICK_MS;
+    const intervalMs = serpAuto.snakes.intervalSec * 1000;
+    if (intervalMs > 0 && serpAuto.snakes.acc >= intervalMs) {
+      serpAuto.snakes.acc = 0;
+      const aliveCount = serp.snakes.filter(function(s) { return s.alive; }).length;
+      if (aliveCount < serpAuto.snakes.max) {
+        const cell = serpFindFreeCell();
+        if (cell) serpSpawnSnake(cell.x, cell.y, null, null, null, serpAuto.snakes.lifetimeSec);
+      }
+    }
+  } else serpAuto.snakes.acc = 0;
+
+  serp.snakes.forEach(function(s) {
+    if (!s.alive) return;
+    s.prevBody = s.body.map(function(b) { return { x: b.x, y: b.y }; });
+  });
+  serp.snakes.forEach(function(s) { if (s.alive) serpDecide(s); });
+  serp.snakes.forEach(function(s) { if (s.alive) s.dir = s.nextDir; });
+  serpStep();
+  serp.snakes = serp.snakes.filter(function(s) { return s.alive; });
+  updateHudSerp();
+}
+
+function serpStep() {
+  const movers = serp.snakes.filter(function(s) { return s.alive; });
+  if (movers.length === 0) return;
+  const newHeads = movers.map(function(s) { return { x: s.body[0].x + s.dir.x, y: s.body[0].y + s.dir.y }; });
+  for (let i = 0; i < movers.length; i++) {
+    const s = movers[i]; if (!s.alive) continue;
+    const h = newHeads[i];
+    if (h.x < 0 || h.x >= SERP_WORLD || h.y < 0 || h.y >= SERP_WORLD) serpKill(s, null);
+  }
+  const alive = serp.snakes.filter(function(s) { return s.alive; });
+  for (let i = 0; i < movers.length; i++) {
+    const s = movers[i]; if (!s.alive) continue;
+    const h = newHeads[i];
+    for (let j = 0; j < alive.length; j++) {
+      const o = alive[j]; if (!o.alive) continue;
+      const willEat = serp.foods.some(function(f) { return f.x === h.x && f.y === h.y; });
+      const bodyToCheck = (o === s && !willEat) ? o.body.slice(0, -1) : o.body;
+      for (let k = 0; k < bodyToCheck.length; k++) {
+        if (bodyToCheck[k].x === h.x && bodyToCheck[k].y === h.y) { serpKill(s, o); break; }
+      }
+      if (!s.alive) break;
+    }
+  }
+  for (let i = 0; i < movers.length; i++) {
+    const s = movers[i]; if (!s.alive) continue;
+    const h = newHeads[i];
+    const eatIdx = serp.foods.findIndex(function(f) { return f.x === h.x && f.y === h.y; });
+    s.body.unshift(h);
+    if (eatIdx >= 0) {
+      serp.foods.splice(eatIdx, 1); s.eaten++;
+      spawnEatEffect(h.x, h.y, true);
+      Sound.eat();
+    } else s.body.pop();
+  }
+}
+
+function serpKill(s, killer) {
+  if (!s.alive) return;
+  s.alive = false;
+  serp.deaths++;
+  spawnKillEffect(s.body[0].x, s.body[0].y, true);
+  Sound.kill();
+  if (killer && killer.alive) {
+    for (let i = 0; i < s.body.length; i += 2) {
+      const b = s.body[i];
+      if (b.x >= 0 && b.x < SERP_WORLD && b.y >= 0 && b.y < SERP_WORLD) serpAddApple(b.x, b.y, 0);
+    }
+  }
+}
+
+function serpDecide(bot) {
+  const head = bot.body[0];
+  // ошибка
+  if (Math.random() < SERP_MISTAKE_CHANCE) {
+    const dirs = [{x:1,y:0},{x:-1,y:0},{x:0,y:1},{x:0,y:-1}];
+    const cand = dirs.filter(function(d) {
+      if (d.x === -bot.dir.x && d.y === -bot.dir.y) return false;
+      const nx = head.x + d.x, ny = head.y + d.y;
+      return nx >= 0 && nx < SERP_WORLD && ny >= 0 && ny < SERP_WORLD;
+    });
+    if (cand.length) {
+      bot.nextDir = cand[Math.floor(Math.random() * cand.length)];
+      return;
+    }
+  }
+  let nearestFood = null, bestFood = Infinity;
+  for (let i = 0; i < serp.foods.length; i++) {
+    const f = serp.foods[i];
+    const d = Math.abs(f.x - head.x) + Math.abs(f.y - head.y);
+    if (d < bestFood) { bestFood = d; nearestFood = f; }
+  }
+  let nearestEnemy = null, bestEnemy = Infinity;
+  for (let i = 0; i < serp.snakes.length; i++) {
+    const o = serp.snakes[i];
+    if (!o.alive || o === bot) continue;
+    const oh = o.body[0];
+    const d = Math.abs(oh.x - head.x) + Math.abs(oh.y - head.y);
+    if (d < bestEnemy) { bestEnemy = d; nearestEnemy = o; }
+  }
+  const hungry = bot.body.length < 12;
+  const dirs = [{x:1,y:0},{x:-1,y:0},{x:0,y:1},{x:0,y:-1}];
+  let bestDir = null, bestScore = -Infinity;
+  for (let i = 0; i < dirs.length; i++) {
+    const d = dirs[i];
+    if (d.x === -bot.dir.x && d.y === -bot.dir.y) continue;
+    const nx = head.x + d.x, ny = head.y + d.y;
+    if (nx < 0 || nx >= SERP_WORLD || ny < 0 || ny >= SERP_WORLD) continue;
+    let score = 0;
+    if (nearestFood) {
+      const curDist = Math.abs(nearestFood.x - head.x) + Math.abs(nearestFood.y - head.y);
+      const newDist = Math.abs(nearestFood.x - nx) + Math.abs(nearestFood.y - ny);
+      score += (curDist - newDist) * (hungry ? 16 : 10);
+    }
+    if (nearestEnemy) {
+      const eh = nearestEnemy.body[0];
+      const curD = Math.abs(eh.x - head.x) + Math.abs(eh.y - head.y);
+      const newD = Math.abs(eh.x - nx) + Math.abs(eh.y - ny);
+      const frontX = eh.x + nearestEnemy.dir.x;
+      const frontY = eh.y + nearestEnemy.dir.y;
+      const dFront = Math.abs(frontX - nx) + Math.abs(frontY - ny);
+      if (curD <= 22) {
+        score += (curD - newD) * 6;
+        score += Math.max(0, 10 - dFront) * 7;
+      }
+    }
+    let danger = 0;
+    for (let s = 0; s < serp.snakes.length; s++) {
+      const sn = serp.snakes[s]; if (!sn.alive) continue;
+      for (let k = 0; k < sn.body.length; k++) {
+        const b = sn.body[k];
+        const dd = Math.abs(b.x - nx) + Math.abs(b.y - ny);
+        if (dd === 0) danger += 1000;
+        else if (dd === 1) danger += 25;
+        else if (dd === 2) danger += 2;
+      }
+    }
+    if (nx < 2 || ny < 2 || nx > SERP_WORLD - 3 || ny > SERP_WORLD - 3) danger += 4;
+    score -= danger;
+    score += (Math.random() - 0.5) * 10;
+    if (d.x === bot.dir.x && d.y === bot.dir.y) score += 2;
+    if (score > bestScore) { bestScore = score; bestDir = d; }
+  }
+  if (bestDir) bot.nextDir = bestDir;
+}
+
+function updateHudSerp() {
+  if (!serp) return;
+  const alive = serp.snakes.filter(function(s) { return s.alive; }).length;
+  if (hudSerpSnakes) hudSerpSnakes.textContent = alive;
+  if (hudSerpApples) hudSerpApples.textContent = serp.foods.length;
+  if (hudSerpDeaths) hudSerpDeaths.textContent = serp.deaths;
+  if (palSnakesEl) palSnakesEl.textContent = alive;
+  if (palApplesEl) palApplesEl.textContent = serp.foods.length;
+  if (palDeathsEl) palDeathsEl.textContent = serp.deaths;
+}
+
+function drawSerp() {
+  if (!serp || !cellSize) return;
+  const W = canvas.width, H = canvas.height;
+  const now = performance.now();
+  const elapsed = now - serp.lastTick;
+  let frac = elapsed / SERP_TICK_MS;
+  if (frac > 1) frac = 1;
+  if (frac < 0) frac = 0;
+  if (!running || paused) frac = 1;
+  const camX = SERP_WORLD / 2;
+  const camY = SERP_WORLD / 2;
+  const half = SERP_VIEW / 2;
+  function worldToScreen(wx, wy) {
+    return { x: (wx - camX) * cellSize + W / 2, y: (wy - camY) * cellSize + H / 2 };
+  }
+  ctx.fillStyle = settings.bgColor;
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = 'rgba(255,255,255,0.03)';
+  for (let x = 0; x < SERP_WORLD; x++) {
+    for (let y = 0; y < SERP_WORLD; y++) {
+      if ((x + y) % 2 === 0) {
+        const s = worldToScreen(x, y);
+        ctx.fillRect(s.x, s.y, cellSize, cellSize);
+      }
+    }
+  }
+  ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+  ctx.lineWidth = 1;
+  for (let x = 0; x <= SERP_WORLD; x++) {
+    const s = worldToScreen(x, 0);
+    ctx.beginPath(); ctx.moveTo(s.x, 0); ctx.lineTo(s.x, H); ctx.stroke();
+  }
+  for (let y = 0; y <= SERP_WORLD; y++) {
+    const s = worldToScreen(0, y);
+    ctx.beginPath(); ctx.moveTo(0, s.y); ctx.lineTo(W, s.y); ctx.stroke();
+  }
+  ctx.strokeStyle = 'rgba(239,68,68,0.85)';
+  ctx.lineWidth = 3;
+  const tl = worldToScreen(0, 0);
+  const br = worldToScreen(SERP_WORLD, SERP_WORLD);
+  ctx.strokeRect(tl.x, tl.y, br.x - tl.x, br.y - tl.y);
+
+  serp.foods.forEach(function(f) {
+    const s = worldToScreen(f.x, f.y);
+    let pulse = 1 + Math.sin(now / 200 + f.id) * 0.08;
+    if (f.lifetime) {
+      const left = (f.bornAt + f.lifetime) - now;
+      if (left < 2000) pulse += Math.sin(now / 80) * 0.15;
+    }
+    drawAppleAtPulse(s.x, s.y, cellSize, pulse);
+  });
+
+  serp.snakes.forEach(function(s) {
+    if (!s.alive) return;
+    const lowLife = s.lifetime && ((s.bornAt + s.lifetime) - now) < 2000;
+    for (let i = s.body.length - 1; i >= 0; i--) {
+      const cur = s.body[i];
+      const prev = s.prevBody[i] || cur;
+      const ix = prev.x + (cur.x - prev.x) * frac;
+      const iy = prev.y + (cur.y - prev.y) * frac;
+      const sc = worldToScreen(ix, iy);
+      const pad = Math.max(1, cellSize * 0.06);
+      if (i === 0) {
+        ctx.fillStyle = lighten(s.color, 25);
+        roundRect(sc.x + pad, sc.y + pad, cellSize - pad*2, cellSize - pad*2, cellSize*0.25);
+        drawEyes(sc.x, sc.y, s.dir, cellSize, s.eyeColor || '#0a0a0a');
+        if (lowLife) {
+          ctx.strokeStyle = 'rgba(239,68,68,' + (0.5 + 0.5 * Math.sin(now / 100)) + ')';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(sc.x + cellSize/2, sc.y + cellSize/2, cellSize * 0.55, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      } else {
+        ctx.fillStyle = s.color;
+        roundRect(sc.x + pad, sc.y + pad, cellSize - pad*2, cellSize - pad*2, cellSize*0.2);
+      }
+    }
+  });
+  drawEffectsOnCanvas(cellSize, worldToScreen);
+}
+
+/* ---------- палитра песочницы ---------- */
+document.getElementById('palette-handle').addEventListener('click', function() {
+  sandboxPalette.classList.toggle('collapsed');
+  setTimeout(relayoutSerpCanvas, 300);
+});
+document.querySelectorAll('.palette-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    Sound.click();
+    const tool = btn.dataset.tool;
+    if (serpTool === tool) serpTool = null;
+    else serpTool = tool;
+    updateSerpPaletteSelection();
+    updateSpawnOptionsVisibility();
+  });
+});
+function updateSerpPaletteSelection() {
+  document.querySelectorAll('.palette-btn').forEach(function(btn) {
+    btn.classList.toggle('selected', btn.dataset.tool === serpTool);
+  });
+}
+function syncAutoUI() {
+  appleAutoToggle.textContent = serpAuto.apples.enabled ? 'ВКЛ' : 'ВЫКЛ';
+  appleAutoToggle.classList.toggle('on', serpAuto.apples.enabled);
+  appleMaxEl.value = serpAuto.apples.max;
+  appleMaxVal.textContent = serpAuto.apples.max;
+  appleIntervalEl.value = serpAuto.apples.intervalSec;
+  appleIntervalVal.textContent = serpAuto.apples.intervalSec.toFixed(1) + 'с';
+  appleLifetimeEl.value = serpAuto.apples.lifetimeSec;
+  appleLifetimeVal.textContent = serpAuto.apples.lifetimeSec > 0 ? serpAuto.apples.lifetimeSec + 'с' : '∞';
+
+  snakeAutoToggle.textContent = serpAuto.snakes.enabled ? 'ВКЛ' : 'ВЫКЛ';
+  snakeAutoToggle.classList.toggle('on', serpAuto.snakes.enabled);
+  snakeMaxEl.value = serpAuto.snakes.max;
+  snakeMaxVal.textContent = serpAuto.snakes.max;
+  snakeIntervalEl.value = serpAuto.snakes.intervalSec;
+  snakeIntervalVal.textContent = serpAuto.snakes.intervalSec + 'с';
+  snakeLifetimeEl.value = serpAuto.snakes.lifetimeSec;
+  snakeLifetimeVal.textContent = serpAuto.snakes.lifetimeSec > 0 ? serpAuto.snakes.lifetimeSec + 'с' : '∞';
+}
+appleAutoToggle.addEventListener('click', function() {
+  Sound.click();
+  serpAuto.apples.enabled = !serpAuto.apples.enabled;
+  serpAuto.apples.acc = 0;
+  syncAutoUI();
+});
+appleMaxEl.addEventListener('input', function() {
+  serpAuto.apples.max = parseInt(appleMaxEl.value, 10);
+  appleMaxVal.textContent = serpAuto.apples.max;
+});
+appleIntervalEl.addEventListener('input', function() {
+  serpAuto.apples.intervalSec = parseFloat(appleIntervalEl.value);
+  appleIntervalVal.textContent = serpAuto.apples.intervalSec.toFixed(1) + 'с';
+  serpAuto.apples.acc = 0;
+});
+appleLifetimeEl.addEventListener('input', function() {
+  serpAuto.apples.lifetimeSec = parseInt(appleLifetimeEl.value, 10);
+  appleLifetimeVal.textContent = serpAuto.apples.lifetimeSec > 0 ? serpAuto.apples.lifetimeSec + 'с' : '∞';
+});
+snakeAutoToggle.addEventListener('click', function() {
+  Sound.click();
+  serpAuto.snakes.enabled = !serpAuto.snakes.enabled;
+  serpAuto.snakes.acc = 0;
+  syncAutoUI();
+});
+snakeMaxEl.addEventListener('input', function() {
+  serpAuto.snakes.max = parseInt(snakeMaxEl.value, 10);
+  snakeMaxVal.textContent = serpAuto.snakes.max;
+});
+snakeIntervalEl.addEventListener('input', function() {
+  serpAuto.snakes.intervalSec = parseInt(snakeIntervalEl.value, 10);
+  snakeIntervalVal.textContent = serpAuto.snakes.intervalSec + 'с';
+  serpAuto.snakes.acc = 0;
+});
+snakeLifetimeEl.addEventListener('input', function() {
+  serpAuto.snakes.lifetimeSec = parseInt(snakeLifetimeEl.value, 10);
+  snakeLifetimeVal.textContent = serpAuto.snakes.lifetimeSec > 0 ? serpAuto.snakes.lifetimeSec + 'с' : '∞';
+});
+
+canvas.addEventListener('click', function(e) {
+  if (currentMode !== 'serp' || !serp) return;
+  if (!serpTool) return;
+  const rect = canvas.getBoundingClientRect();
+  const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
+  const my = (e.clientY - rect.top) * (canvas.height / rect.height);
+  const wx = Math.floor(mx / cellSize);
+  const wy = Math.floor(my / cellSize);
+  if (wx < 0 || wy < 0 || wx >= SERP_WORLD || wy >= SERP_WORLD) return;
+
+  if (serpTool === 'snake') {
+    if (spawnMode === 'custom') {
+      const bodyCol = customBodyColor.value;
+      const eyeCol = customEyeColor.value;
+      const len = Math.max(2, Math.min(12, parseInt(customLength.value, 10) || 4));
+      serpSpawnSnake(wx, wy, bodyCol, eyeCol, len, 0);
+    } else serpSpawnSnake(wx, wy, null, null, null, 0);
+    Sound.spawn();
+    updateHudSerp();
+  } else if (serpTool === 'apple') {
+    serpAddApple(wx, wy, 0);
+    Sound.spawn();
+    updateHudSerp();
+  } else if (serpTool === 'delete') {
+    serpDeleteAt(wx, wy);
+    Sound.error();
+    updateHudSerp();
+  }
+});
+function serpDeleteAt(wx, wy) {
+  if (!serp) return;
+  for (let i = 0; i < serp.foods.length; i++) {
+    if (serp.foods[i].x === wx && serp.foods[i].y === wy) { serp.foods.splice(i, 1); return; }
+  }
+  for (let i = serp.snakes.length - 1; i >= 0; i--) {
+    const s = serp.snakes[i];
+    for (let k = 0; k < s.body.length; k++) {
+      if (s.body[k].x === wx && s.body[k].y === wy) {
+        s.alive = false; serp.snakes.splice(i, 1); return;
+      }
+    }
+  }
+}
+
+/* ==========================================================
+   РЕЖИМ «ДУЭЛЬ» — 8×24, игрок vs бот
+   ========================================================== */
+const DUEL_TICK_MS = 130;
+
+function startDuelGame() {
+  showScreen('game');
+  hideAllHud();
+  hudDuel.style.display = 'flex';
+  sandboxPalette.style.display = 'none';
+  gameHint.textContent = 'Управление: стрелки / WASD · Пауза: пробел · Победа — 3 монеты';
+
+  // канвас — вписываем 8×24
+  const availW = Math.min(window.innerWidth - 40, 420);
+  const availH = window.innerHeight - 180;
+  const cell = Math.max(8, Math.floor(Math.min(availW / DUEL_W, availH / DUEL_H)));
+  cellSize = cell;
+  canvas.width = cell * DUEL_W;
+  canvas.height = cell * DUEL_H;
+
+  particles = []; floatTexts = [];
+  gameOver = false; win = false; paused = false;
+
+  // случайно: игрок сверху или снизу
+  const playerTop = Math.random() < 0.5;
+  const playerY = playerTop ? 2 : DUEL_H - 3;
+  const botY    = playerTop ? DUEL_H - 3 : 2;
+
+  const player = {
+    body: [],
+    dir: { x: 0, y: playerTop ? 1 : -1 },
+    nextDir: { x: 0, y: playerTop ? 1 : -1 },
+    color: getSnakeColor(1, false),
+    isBot: false,
+    alive: true,
+    eyeColor: getEyeColor(),
+    prevBody: []
+  };
+  for (let i = 0; i < 4; i++) {
+    player.body.push({ x: 4, y: playerY - (playerTop ? 1 : -1) * i });
+  }
+  player.prevBody = player.body.map(function(b) { return { x: b.x, y: b.y }; });
+
+  const botColor = BOT_COLORS[Math.floor(Math.random() * BOT_COLORS.length)];
+  const bot = {
+    body: [],
+    dir: { x: 0, y: playerTop ? -1 : 1 },
+    nextDir: { x: 0, y: playerTop ? -1 : 1 },
+    color: botColor,
+    isBot: true,
+    alive: true,
+    eyeColor: '#0a0a0a',
+    prevBody: []
+  };
+  for (let i = 0; i < 4; i++) {
+    bot.body.push({ x: 3, y: botY - (playerTop ? -1 : 1) * i });
+  }
+  bot.prevBody = bot.body.map(function(b) { return { x: b.x, y: b.y }; });
+
+  duel = {
+    player: player,
+    bot: bot,
+    foods: [],
+    foodIdCounter: 0,
+    lastTick: performance.now()
+  };
+  placeDuelFood();
+
+  overlay.classList.remove('show');
+  stopAllLoops();
+  running = true;
+  loopTimer = setInterval(duelTick, DUEL_TICK_MS);
+  startRenderLoop();
+  updateHudDuel();
+}
+
+function placeDuelFood() {
+  if (!duel) return;
+  for (let attempt = 0; attempt < 200; attempt++) {
+    const x = Math.floor(Math.random() * DUEL_W);
+    const y = Math.floor(Math.random() * DUEL_H);
+    let busy = false;
+    for (const s of [duel.player, duel.bot]) {
+      for (const b of s.body) if (b.x === x && b.y === y) { busy = true; break; }
+      if (busy) break;
+    }
+    if (!busy) {
+      duel.foods = [{ x: x, y: y }];
+      return;
+    }
+  }
+}
+
+function duelTick() {
+  if (!duel || !running || paused || gameOver) return;
+  duel.lastTick = performance.now();
+  const now = performance.now();
+
+  [duel.player, duel.bot].forEach(function(s) {
+    if (!s.alive) return;
+    s.prevBody = s.body.map(function(b) { return { x: b.x, y: b.y }; });
+  });
+
+  // ИИ бота (ослабленный)
+  if (duel.bot.alive) duelBotDecide();
+
+  [duel.player, duel.bot].forEach(function(s) {
+    if (s.alive) s.dir = s.nextDir;
+  });
+
+  // шаги
+  const movers = [duel.player, duel.bot].filter(function(s) { return s.alive; });
+  const newHeads = movers.map(function(s) {
+    return { x: s.body[0].x + s.dir.x, y: s.body[0].y + s.dir.y };
+  });
+
+  // стены
+  for (let i = 0; i < movers.length; i++) {
+    const s = movers[i]; if (!s.alive) continue;
+    const h = newHeads[i];
+    if (h.x < 0 || h.x >= DUEL_W || h.y < 0 || h.y >= DUEL_H) {
+      duelKill(s, null);
+    }
+  }
+
+  // коллизии
+  const alive = [duel.player, duel.bot].filter(function(s) { return s.alive; });
+  for (let i = 0; i < movers.length; i++) {
+    const s = movers[i]; if (!s.alive) continue;
+    const h = newHeads[i];
+    for (let j = 0; j < alive.length; j++) {
+      const o = alive[j]; if (!o.alive) continue;
+      const willEat = duel.foods.some(function(f) { return f.x === h.x && f.y === h.y; });
+      const bodyToCheck = (o === s && !willEat) ? o.body.slice(0, -1) : o.body;
+      for (let k = 0; k < bodyToCheck.length; k++) {
+        if (bodyToCheck[k].x === h.x && bodyToCheck[k].y === h.y) {
+          duelKill(s, o); break;
+        }
+      }
+      if (!s.alive) break;
+    }
+  }
+
+  // продвижение
+  for (let i = 0; i < movers.length; i++) {
+    const s = movers[i]; if (!s.alive) continue;
+    const h = newHeads[i];
+    const eatIdx = duel.foods.findIndex(function(f) { return f.x === h.x && f.y === h.y; });
+    s.body.unshift(h);
+    if (eatIdx >= 0) {
+      duel.foods.splice(eatIdx, 1);
+      spawnEatEffect(h.x, h.y, false);
+      if (!s.isBot) { Sound.eat(); } else Sound.eat();
+      placeDuelFood();
+    } else s.body.pop();
+  }
+
+  if (gameOver) return;
+
+  // проверка — если кто-то умер, игра уже окончена (в duelKill). Иначе продолжаем.
+  updateHudDuel();
+}
+
+function duelBotDecide() {
+  const bot = duel.bot;
+  const head = bot.body[0];
+  const now = performance.now();
+
+  // ошибка
+  if (Math.random() < BOT_MISTAKE_CHANCE * 1.2) {
+    const dirs = [{x:1,y:0},{x:-1,y:0},{x:0,y:1},{x:0,y:-1}];
+    const cand = dirs.filter(function(d) {
+      if (d.x === -bot.dir.x && d.y === -bot.dir.y) return false;
+      const nx = head.x + d.x, ny = head.y + d.y;
+      return nx >= 0 && nx < DUEL_W && ny >= 0 && ny < DUEL_H;
+    });
+    if (cand.length) {
+      bot.nextDir = cand[Math.floor(Math.random() * cand.length)];
+      return;
+    }
+  }
+
+  const foods = duel.foods;
+  const nearestFood = foods[0] || null;
+
+  const dirs = [{x:1,y:0},{x:-1,y:0},{x:0,y:1},{x:0,y:-1}];
+  let bestDir = null, bestScore = -Infinity;
+  for (let i = 0; i < dirs.length; i++) {
+    const d = dirs[i];
+    if (d.x === -bot.dir.x && d.y === -bot.dir.y) continue;
+    const nx = head.x + d.x, ny = head.y + d.y;
+    if (nx < 0 || nx >= DUEL_W || ny < 0 || ny >= DUEL_H) continue;
+    let score = 0;
+    if (nearestFood) {
+      const curDist = Math.abs(nearestFood.x - head.x) + Math.abs(nearestFood.y - head.y);
+      const newDist = Math.abs(nearestFood.x - nx) + Math.abs(nearestFood.y - ny);
+      score += (curDist - newDist) * 8;
+    }
+    // избегание опасности — ослаблено
+    let danger = 0;
+    for (const sn of [duel.player, duel.bot]) {
+      if (!sn.alive) continue;
+      for (const b of sn.body) {
+        const dd = Math.abs(b.x - nx) + Math.abs(b.y - ny);
+        if (dd === 0) danger += 1000;
+        else if (dd === 1) danger += 25;
+        else if (dd === 2) danger += 2;
+      }
+    }
+    if (nx < 2 || ny < 2 || nx > DUEL_W - 3 || ny > DUEL_H - 3) danger += 4;
+    score -= danger;
+    score += (Math.random() - 0.5) * 10;
+    if (d.x === bot.dir.x && d.y === bot.dir.y) score += 1;
+    if (score > bestScore) { bestScore = score; bestDir = d; }
+  }
+  if (bestDir) bot.nextDir = bestDir;
+}
+
+function duelKill(s, killer) {
+  if (!s.alive) return;
+  s.alive = false;
+  spawnKillEffect(s.body[0].x, s.body[0].y, false);
+  Sound.kill();
+
+  if (s.isBot) {
+    // победил игрок
+    save.coins += 3; persist();
+    updateCoinsUI();
+    duelEnd('🏆 Победа!', 'Ты победил! +3 монеты', true);
+  } else {
+    duelEnd('💀 Поражение', 'Бот победил. Попробуй ещё!', false);
+  }
+}
+
+function duelEnd(title, text, isWin) {
+  if (gameOver) return;
+  gameOver = true; running = false;
+  if (isWin) Sound.win(); else Sound.lose();
+  overlayTitle.textContent = title;
+  overlayText.textContent = text;
+  overlay.classList.add('show');
+}
+
+function updateHudDuel() {
+  if (!duel) return;
+  hudDuelLen.textContent = duel.player.alive ? duel.player.body.length : 0;
+  hudDuelBotLen.textContent = duel.bot.alive ? duel.bot.body.length : 0;
+  if (hudDuelCoins) hudDuelCoins.textContent = save.coins;
+}
+
+function drawDuel() {
+  if (!duel || !cellSize) return;
+  const W = canvas.width, H = canvas.height;
+  const now = performance.now();
+  const elapsed = now - duel.lastTick;
+  let frac = elapsed / DUEL_TICK_MS;
+  if (frac > 1) frac = 1;
+  if (frac < 0) frac = 0;
+  if (!running || paused || gameOver) frac = 1;
+
+  ctx.fillStyle = settings.bgColor; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = 'rgba(255,255,255,0.03)';
+  for (let x = 0; x < DUEL_W; x++) {
+    for (let y = 0; y < DUEL_H; y++) {
+      if ((x + y) % 2 === 0) ctx.fillRect(x * cellSize, y * cellSize, cellSize, cellSize);
+    }
+  }
+  ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+  ctx.lineWidth = 1;
+  for (let x = 0; x <= DUEL_W; x++) {
+    ctx.beginPath(); ctx.moveTo(x * cellSize, 0); ctx.lineTo(x * cellSize, H); ctx.stroke();
+  }
+  for (let y = 0; y <= DUEL_H; y++) {
+    ctx.beginPath(); ctx.moveTo(0, y * cellSize); ctx.lineTo(W, y * cellSize); ctx.stroke();
+  }
+  ctx.strokeStyle = 'rgba(239,68,68,0.8)';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(1.5, 1.5, W - 3, H - 3);
+
+  // яблоки
+  duel.foods.forEach(function(f) {
+    drawAppleAtPulse(f.x * cellSize, f.y * cellSize, cellSize, 1);
+  });
+
+  // змейки
+  [duel.player, duel.bot].forEach(function(s) {
+    if (!s.alive) return;
+    for (let i = s.body.length - 1; i >= 0; i--) {
+      const cur = s.body[i];
+      const prev = s.prevBody[i] || cur;
+      const ix = prev.x + (cur.x - prev.x) * frac;
+      const iy = prev.y + (cur.y - prev.y) * frac;
+      const px = ix * cellSize, py = iy * cellSize;
+      const pad = Math.max(1, cellSize * 0.06);
+      ctx.fillStyle = i === 0 ? lighten(s.color, 25) : s.color;
+      roundRect(px + pad, py + pad, cellSize - pad*2, cellSize - pad*2, cellSize * (i === 0 ? 0.25 : 0.2));
+      if (i === 0) {
+        drawEyes(px, py, s.dir, cellSize, s.eyeColor || '#0a0a0a');
+        if (!s.isBot) drawAccessory(px, py, cellSize);
+      }
+    }
+  });
+  drawEffectsOnCanvas(cellSize, null);
+}
+
+/* ==========================================================
+   РЕЖИМ «СКОРОСТНОЕ ПОЕДАНИЕ» — 12×12, 60 сек
+   ========================================================== */
+let speedTimer = null;
+
+function startSpeedGame() {
+  showScreen('game');
+  hideAllHud();
+  hudSpeed.style.display = 'flex';
+  sandboxPalette.style.display = 'none';
+  gameHint.textContent = '60 секунд · Ешь яблоки! 1–4 → 1💰 · 5–8 → 2💰 · 9+ → 3💰';
+
+  const maxSide = Math.min(window.innerWidth - 40, window.innerHeight - 180, 560);
+  cellSize = Math.floor(maxSide / SPEED_SIZE);
+  if (cellSize < 4) cellSize = 4;
+  canvas.width = cellSize * SPEED_SIZE;
+  canvas.height = cellSize * SPEED_SIZE;
+
+  particles = []; floatTexts = [];
+  gameOver = false; win = false; paused = false;
+
+  const mid = Math.floor(SPEED_SIZE / 2);
+  snake = [{x: mid, y: mid}, {x: mid-1, y: mid}, {x: mid-2, y: mid}];
+  dir = {x: 1, y: 0}; nextDir = {x: 1, y: 0};
+  score = 0;
+
+  speed = {
+    timeLeft: SPEED_TIME * 1000,    // мс
+    startAt: performance.now(),
+    lastTick: performance.now()
+  };
+
+  placeSpeedFood();
+  updateHudSpeed();
+
+  overlay.classList.remove('show');
+  stopAllLoops();
+  running = true;
+  loopTimer = setInterval(speedTick, 130);
+  if (speedTimer) clearInterval(speedTimer);
+  speedTimer = setInterval(speedUpdateTimer, 100);
+  startRenderLoop();
+}
+
+function placeSpeedFood() {
+  const free = [];
+  for (let x = 0; x < SPEED_SIZE; x++) {
+    for (let y = 0; y < SPEED_SIZE; y++) {
+      let occ = false;
+      for (let i = 0; i < snake.length; i++) if (snake[i].x === x && snake[i].y === y) { occ = true; break; }
+      if (!occ) free.push({ x: x, y: y });
+    }
+  }
+  if (free.length === 0) { food = null; return; }
+  food = free[Math.floor(Math.random() * free.length)];
+}
+
+function speedTick() {
+  if (!speed || !running || paused || gameOver) return;
+  const now = performance.now();
+  if (now - speed.startAt >= SPEED_TIME * 1000) {
+    return endSpeedGame(true);
+  }
+  dir = nextDir;
+  const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+  if (head.x < 0 || head.x >= SPEED_SIZE || head.y < 0 || head.y >= SPEED_SIZE) return endSpeedGame(false);
+  const willEat = food && head.x === food.x && head.y === food.y;
+  const bodyToCheck = willEat ? snake : snake.slice(0, snake.length - 1);
+  for (let i = 0; i < bodyToCheck.length; i++) {
+    if (bodyToCheck[i].x === head.x && bodyToCheck[i].y === head.y) return endSpeedGame(false);
+  }
+  snake.unshift(head);
+  if (willEat) {
+    score++;
+    spawnEatEffect(food.x * cellSize + cellSize/2, food.y * cellSize + cellSize/2, false);
+    Sound.eat();
+    placeSpeedFood();
+  } else snake.pop();
+  updateHudSpeed();
+}
+
+function speedUpdateTimer() {
+  if (!speed || gameOver || !running) return;
+  const now = performance.now();
+  const left = Math.max(0, SPEED_TIME * 1000 - (now - speed.startAt));
+  const sec = Math.ceil(left / 1000);
+  if (hudSpeedTime) hudSpeedTime.textContent = sec;
+  if (left <= 0) endSpeedGame(true);
+}
+
+function endSpeedGame(timeUp) {
+  if (gameOver) return;
+  gameOver = true; running = false;
+  if (speedTimer) { clearInterval(speedTimer); speedTimer = null; }
+
+  let reward = 0;
+  if (score >= 1 && score <= 4) reward = 1;
+  else if (score >= 5 && score <= 8) reward = 2;
+  else if (score >= 9) reward = 3;
+
+  if (reward > 0) { save.coins += reward; persist(); updateCoinsUI(); }
+  if (reward > 0) Sound.win(); else Sound.lose();
+  overlayTitle.textContent = timeUp ? '⏱ Время вышло!' : '💥 Ты разбился!';
+  overlayText.textContent = 'Яблок: ' + score + ' · Награда: +' + reward + ' 💰';
+  overlay.classList.add('show');
+}
+
+function updateHudSpeed() {
+  if (hudSpeedScore) hudSpeedScore.textContent = score;
+  if (hudSpeedCoins) hudSpeedCoins.textContent = save.coins;
+}
+
+function drawSpeed() {
+  if (!speed || !cellSize) return;
+  const px = cellSize * SPEED_SIZE;
+  ctx.fillStyle = settings.bgColor; ctx.fillRect(0, 0, px, px);
+  ctx.fillStyle = 'rgba(255,255,255,0.04)';
+  for (let x = 0; x < SPEED_SIZE; x++) for (let y = 0; y < SPEED_SIZE; y++) {
+    if ((x + y) % 2 === 0) ctx.fillRect(x * cellSize, y * cellSize, cellSize, cellSize);
+  }
+  if (food) drawApple(food.x * cellSize, food.y * cellSize);
+  for (let i = 0; i < snake.length; i++) {
+    const s = snake[i], x = s.x * cellSize, y = s.y * cellSize;
+    const pad = Math.max(1, cellSize * 0.06);
+    ctx.fillStyle = getSnakeColor(i, i === 0);
+    roundRect(x + pad, y + pad, cellSize - pad*2, cellSize - pad*2, cellSize * (i === 0 ? 0.25 : 0.2));
+    if (i === 0) { drawEyes(x, y, dir, cellSize, getEyeColor()); drawAccessory(x, y, cellSize); }
+  }
+  drawEffectsOnCanvas(cellSize, null);
+}
+
+/* ==========================================================
+   ОБЩИЕ РИСОВАНИЯ
+   ========================================================== */
+function drawApple(x, y) { drawAppleAt(x, y, cellSize); }
+function drawAppleAt(x, y, cs) {
+  const pad = cs * 0.18;
+  const cx = x + cs / 2, cy = y + cs / 2;
+  const r = cs / 2 - pad;
+  ctx.fillStyle = '#ef4444';
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.45)';
+  ctx.beginPath(); ctx.arc(cx - r*0.3, cy - r*0.3, r*0.28, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#22c55e';
+  ctx.beginPath(); ctx.ellipse(cx + r*0.25, cy - r*0.85, r*0.35, r*0.18, -0.6, 0, Math.PI * 2); ctx.fill();
+}
+function drawEyes(x, y, d, cs, eyeColor) {
+  const ex = cs * 0.3, ey = cs * 0.3;
+  const r = Math.max(1.2, cs * 0.08);
   let e1, e2;
   if (d.x === 1)       { e1 = [x+cs-ex, y+ey]; e2 = [x+cs-ex, y+cs-ey]; }
   else if (d.x === -1) { e1 = [x+ex,    y+ey]; e2 = [x+ex,    y+cs-ey]; }
   else if (d.y === -1) { e1 = [x+ey,    y+ex]; e2 = [x+cs-ey, y+ex]; }
   else                 { e1 = [x+ey,    y+cs-ex]; e2 = [x+cs-ey, y+cs-ex]; }
-  ctx.fillStyle = '#0a0a0a';
+  ctx.fillStyle = eyeColor || '#0a0a0a';
   [e1, e2].forEach(function(p) {
-    ctx.beginPath();
-    ctx.arc(p[0], p[1], r, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, Math.PI * 2); ctx.fill();
   });
+  if (eyeColor === '#ffffff') {
+    ctx.fillStyle = 'rgba(0,0,0,0.5)';
+    [e1, e2].forEach(function(p) {
+      ctx.beginPath(); ctx.arc(p[0] + r*0.3, p[1] + r*0.3, r*0.35, 0, Math.PI * 2); ctx.fill();
+    });
+  }
 }
-
 function drawAccessory(x, y, cs) {
   if (save.equipped !== 'crown' && save.equipped !== 'pirate') return;
-  const cx = x + cs / 2;
-  const top = y - cs * 0.05;
-
+  const cx = x + cs / 2, top = y - cs * 0.05;
   if (save.equipped === 'crown') {
     const w = cs * 0.55, h = cs * 0.32, cx2 = cx, cy2 = top;
-    ctx.fillStyle = '#fbbf24';
-    ctx.strokeStyle = '#b45309';
+    ctx.fillStyle = '#fbbf24'; ctx.strokeStyle = '#b45309';
     ctx.lineWidth = Math.max(1, cs * 0.04);
     ctx.beginPath();
     ctx.moveTo(cx2 - w/2, cy2);
     ctx.lineTo(cx2 - w/2, cy2 - h*0.4);
     ctx.lineTo(cx2 - w/4, cy2 - h*0.1);
-    ctx.lineTo(cx2,       cy2 - h);
+    ctx.lineTo(cx2, cy2 - h);
     ctx.lineTo(cx2 + w/4, cy2 - h*0.1);
     ctx.lineTo(cx2 + w/2, cy2 - h*0.4);
     ctx.lineTo(cx2 + w/2, cy2);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
+    ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#ef4444';
-    ctx.beginPath();
-    ctx.arc(cx2, cy2 - h*0.35, Math.max(1, cs*0.05), 0, Math.PI * 2);
-    ctx.fill();
+    ctx.beginPath(); ctx.arc(cx2, cy2 - h*0.35, Math.max(1, cs*0.05), 0, Math.PI * 2); ctx.fill();
   }
   if (save.equipped === 'pirate') {
     const w = cs * 0.75, h = cs * 0.4, cx2 = cx, cy2 = top;
-    ctx.fillStyle = '#1f2937';
-    ctx.strokeStyle = '#000';
+    ctx.fillStyle = '#1f2937'; ctx.strokeStyle = '#000';
     ctx.lineWidth = Math.max(1, cs * 0.03);
     ctx.beginPath();
     ctx.moveTo(cx2 - w/2, cy2);
     ctx.quadraticCurveTo(cx2, cy2 - h*1.4, cx2 + w/2, cy2);
     ctx.quadraticCurveTo(cx2, cy2 + h*0.25, cx2 - w/2, cy2);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
+    ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#f5f5f5';
-    ctx.beginPath();
-    ctx.arc(cx2, cy2 - h*0.35, Math.max(1.5, cs*0.07), 0, Math.PI * 2);
-    ctx.fill();
+    ctx.beginPath(); ctx.arc(cx2, cy2 - h*0.35, Math.max(1.5, cs*0.07), 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#1f2937';
     const eyeR = Math.max(0.8, cs*0.02);
-    ctx.beginPath();
-    ctx.arc(cx2 - cs*0.03, cy2 - h*0.38, eyeR, 0, Math.PI * 2);
-    ctx.arc(cx2 + cs*0.03, cy2 - h*0.38, eyeR, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.beginPath(); ctx.arc(cx2 - cs*0.03, cy2 - h*0.38, eyeR, 0, Math.PI * 2);
+    ctx.arc(cx2 + cs*0.03, cy2 - h*0.38, eyeR, 0, Math.PI * 2); ctx.fill();
   }
 }
-
 function roundRect(x, y, w, h, r) {
   r = Math.min(r, w/2, h/2);
   ctx.beginPath();
   ctx.moveTo(x + r, y);
-  ctx.arcTo(x + w, y,     x + w, y + h, r);
-  ctx.arcTo(x + w, y + h, x,     y + h, r);
-  ctx.arcTo(x,     y + h, x,     y,     r);
-  ctx.arcTo(x,     y,     x + w, y,     r);
-  ctx.closePath();
-  ctx.fill();
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath(); ctx.fill();
 }
-
 function lighten(hex, percent) {
   const num = parseInt(hex.slice(1), 16);
   let r = (num >> 16) + Math.round(255 * percent / 100);
@@ -1816,28 +3069,29 @@ const keyMap = {
   'ArrowLeft':  {x: -1, y: 0}, 'a': {x: -1, y: 0}, 'A': {x: -1, y: 0}, 'ф': {x: -1, y: 0}, 'Ф': {x: -1, y: 0},
   'ArrowRight': {x: 1, y: 0},  'd': {x: 1, y: 0},  'D': {x: 1, y: 0},  'в': {x: 1, y: 0},  'В': {x: 1, y: 0}
 };
-
 document.addEventListener('keydown', function(e) {
   if (!screens.game.classList.contains('active')) return;
-
+  if (currentMode === 'serp') return;
   if (e.key === ' ' || e.code === 'Space') {
     e.preventDefault();
     if (!gameOver && running) {
       paused = !paused;
       overlayTitle.textContent = '⏸ Пауза';
-      overlayText.textContent  = 'Нажми пробел, чтобы продолжить';
-      if (paused) overlay.classList.add('show');
-      else overlay.classList.remove('show');
+      overlayText.textContent = 'Нажми пробел, чтобы продолжить';
+      if (paused) overlay.classList.add('show'); else overlay.classList.remove('show');
       Sound.click();
     }
     return;
   }
-
+  if ((e.key === 'Shift' || e.key === 'e' || e.key === 'E' || e.key === 'у' || e.key === 'У') && currentMode === 'bots') {
+    e.preventDefault();
+    tryPlayerBoost();
+    return;
+  }
   const nd = keyMap[e.key];
   if (!nd) return;
   e.preventDefault();
-
-  if (currentMode === 'classic') {
+  if (currentMode === 'classic' || currentMode === 'speed') {
     if (nd.x === -dir.x && nd.y === -dir.y) return;
     nextDir = nd;
   } else if (currentMode === 'bots' && botsWorld) {
@@ -1845,21 +3099,22 @@ document.addEventListener('keydown', function(e) {
     if (!p.alive) return;
     if (nd.x === -p.dir.x && nd.y === -p.dir.y) return;
     p.nextDir = nd;
+  } else if (currentMode === 'duel' && duel) {
+    const p = duel.player;
+    if (!p.alive) return;
+    if (nd.x === -p.dir.x && nd.y === -p.dir.y) return;
+    p.nextDir = nd;
   }
 });
-
-/* ==========================================================
-   ОВЕРЛЕЙ
-   ========================================================== */
 bind('btn-restart', function() {
   Sound.click();
   if (currentMode === 'classic') startClassicGame();
-  else startBotsGame();
+  else if (currentMode === 'bots') startBotsGame();
+  else if (currentMode === 'serp') startSerpGame();
+  else if (currentMode === 'duel') startDuelGame();
+  else if (currentMode === 'speed') startSpeedGame();
 });
 
-/* ==========================================================
-   РЕСАЙЗ
-   ========================================================== */
 window.addEventListener('resize', function() {
   if (!screens.game.classList.contains('active')) return;
   if (currentMode === 'classic' && cellSize && !gameOver && !win) {
@@ -1867,13 +3122,28 @@ window.addEventListener('resize', function() {
     cellSize = Math.floor(maxSide / boardSize);
     if (cellSize < 4) cellSize = 4;
     const px = cellSize * boardSize;
-    canvas.width  = px; canvas.height = px;
+    canvas.width = px; canvas.height = px;
   } else if (currentMode === 'bots') {
     const maxSide = Math.min(window.innerWidth - 40, window.innerHeight - 200, 640);
     const viewCell = Math.floor(maxSide / VIEW_CELLS);
     const side = viewCell * VIEW_CELLS;
     canvas.width = side; canvas.height = side;
     cellSize = viewCell;
+  } else if (currentMode === 'serp') {
+    relayoutSerpCanvas();
+  } else if (currentMode === 'duel') {
+    const availW = Math.min(window.innerWidth - 40, 420);
+    const availH = window.innerHeight - 180;
+    const cell = Math.max(8, Math.floor(Math.min(availW / DUEL_W, availH / DUEL_H)));
+    cellSize = cell;
+    canvas.width = cell * DUEL_W;
+    canvas.height = cell * DUEL_H;
+  } else if (currentMode === 'speed') {
+    const maxSide = Math.min(window.innerWidth - 40, window.innerHeight - 180, 560);
+    cellSize = Math.floor(maxSide / SPEED_SIZE);
+    if (cellSize < 4) cellSize = 4;
+    canvas.width = cellSize * SPEED_SIZE;
+    canvas.height = cellSize * SPEED_SIZE;
   }
 });
 
